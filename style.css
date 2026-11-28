@@ -2063,3 +2063,83 @@ footer a:hover {
         font-size: 11px;
     }
 }
+
+/* =========================================
+   АБСОЛЮТНЫЙ ФИКС ДЛЯ МОБИЛЬНЫХ (ФИНАЛ)
+========================================= */
+@media (max-width: 700px) {
+    
+    /* 1. Собираем всё в ровную колонку по центру */
+    .type-screen,
+    .genre-screen {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: center !important;
+        padding: 40px 15px 60px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 2. Чиним заголовки и подзаголовки */
+    .type-screen .hero-eyebrow,
+    .genre-screen .hero-eyebrow {
+        margin-bottom: 15px !important;
+        justify-content: center !important;
+    }
+
+    .type-screen .title,
+    .genre-screen .title {
+        font-size: 32px !important;
+        line-height: 1.2 !important;
+        margin: 0 0 15px 0 !important;
+        width: 100% !important;
+        letter-spacing: -1px !important;
+    }
+
+    .type-screen .subtitle,
+    .genre-screen .subtitle {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        margin: 0 0 30px 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* 3. Кнопки ставим в ровную сетку 2х2 */
+    .type-buttons,
+    .genre-buttons {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        width: 100% !important;
+        max-width: 400px !important;
+        margin: 0 auto !important;
+    }
+
+    /* 4. Делаем сами кнопки аккуратными */
+    .type-btn,
+    .genre-btn {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        min-height: 85px !important;
+        padding: 12px 8px !important;
+        border-radius: 14px !important;
+        box-sizing: border-box !important;
+        white-space: normal !important; /* Разрешаем тексту переноситься на новую строку */
+        font-size: 14px !important;
+    }
+
+    /* 5. Иконки внутри кнопок */
+    .selection-icon {
+        margin-bottom: 8px !important;
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 16px !important;
+    }
+}
