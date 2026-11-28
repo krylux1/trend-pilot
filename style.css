@@ -2388,87 +2388,6 @@ footer a:hover {
 }
 
 /* =========================================================
-   ФИНАЛЬНЫЙ МАКЕТ ДЛЯ ВЫБОРА ФОРМАТА И НИШИ (ПРОСТОРНЫЙ)
-========================================================= */
-
-/* 1. Компоновка на ПК: текст слева, кнопки справа */
-@media (min-width: 851px) {
-    .type-screen,
-    .genre-screen {
-        display: grid;
-        grid-template-columns: 1fr 1fr; /* Две равные колонки */
-        align-items: center;
-        gap: 60px;
-        text-align: left;
-        padding: 100px 0;
-        width: min(1100px, calc(100% - 64px)); /* Чуть шире для простора */
-    }
-
-    /* Текст слева */
-    .type-screen > .hero-eyebrow,
-    .type-screen > .title,
-    .type-screen > .subtitle,
-    .genre-screen > .hero-eyebrow,
-    .genre-screen > .title,
-    .genre-screen > .subtitle {
-        grid-column: 1;
-        text-align: left;
-        margin-left: 0;
-        margin-right: 0;
-    }
-
-    .type-screen .hero-eyebrow,
-    .genre-screen .hero-eyebrow {
-        justify-content: flex-start;
-    }
-
-    /* Кнопки справа */
-    .type-buttons,
-    .genre-buttons {
-        grid-column: 2;
-        grid-row: 1 / 4; /* Растягиваем на всю высоту текста */
-        margin: 0;
-        width: 100%;
-        display: grid;
-        gap: 18px;
-    }
-
-    /* Формат: 2 колонки */
-    .type-buttons {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* Ниша: тоже 2 колонки, чтобы было просторно (3 ряда) */
-    .genre-buttons {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* Делаем кнопки широкими и высокими */
-    .type-btn,
-    .genre-btn {
-        min-height: 115px;
-        padding: 25px 30px;
-        border-radius: 20px;
-        font-size: 16px;
-        flex-direction: row; /* Иконка слева, текст справа */
-        justify-content: flex-start;
-        gap: 20px;
-    }
-
-    /* В нишах нет иконок, поэтому центрируем текст */
-    .genre-btn {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .selection-icon {
-        width: 46px;
-        height: 46px;
-        font-size: 20px;
-    }
-}
-
-/* =========================================================
    ЕДИНЫЙ СТИЛЬ ДЛЯ ВЫБОРА ФОРМАТА И НИШИ (ДЕСКТОП)
 ========================================================= */
 @media (min-width: 851px) {
@@ -2557,4 +2476,43 @@ footer a:hover {
         color: #a9c5ff;
         margin: 0;
     }
+}
+
+/* =========================================================
+   ФИКС: УМЕНЬШАЕМ ИКОНКИ И ОТСТУПЫ В КНОПКАХ НИШИ
+========================================================= */
+
+/* Уменьшаем размер квадратиков с иконками */
+.genre-btn .selection-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 14px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Уменьшаем отступ между иконкой и текстом, а также внутренние отступы кнопки */
+.genre-btn {
+    gap: 10px !important; 
+    padding: 12px 16px !important;
+    font-size: 14px !important; /* Чуть уменьшаем шрифт, чтобы длинные слова влезали */
+    white-space: nowrap !important; /* Запрещаем перенос текста */
+}
+
+/* =========================================================
+   ВЫРАВНИВАЕМ КНОПКИ ФОРМАТА ПОД РАЗМЕР КНОПОК НИШИ
+========================================================= */
+
+/* Уменьшаем иконки в кнопках формата */
+.type-btn .selection-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 14px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Уменьшаем отступы и шрифт в кнопках формата */
+.type-btn {
+    gap: 10px !important; 
+    padding: 12px 16px !important;
+    font-size: 14px !important; 
 }
