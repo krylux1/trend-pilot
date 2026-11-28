@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -1942,3 +1941,125 @@ footer a:hover {
     padding-right: 14px;
 }
 
+/* =================================
+   TREND PILOT — MOBILE SELECTION
+================================= */
+
+@media (max-width: 700px) {
+
+    .type-screen,
+    .genre-screen {
+        width: calc(100% - 36px);
+        padding: 55px 0 65px;
+        text-align: center;
+    }
+
+    /* Заголовки */
+    .type-screen .hero-eyebrow,
+    .genre-screen .hero-eyebrow {
+        justify-content: center;
+        margin-bottom: 24px;
+    }
+
+    .type-screen .title,
+    .genre-screen .title {
+        font-size: clamp(30px, 8vw, 37px);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin: 0 auto 17px;
+    }
+
+    .type-screen .subtitle,
+    .genre-screen .subtitle {
+        max-width: 340px;
+        margin: 0 auto;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    /* Сетка карточек */
+    .type-buttons,
+    .genre-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+        margin: 36px auto 0;
+        width: 100%;
+    }
+
+    /* Выбор формата */
+    .type-btn {
+        min-width: 0;
+        min-height: 112px;
+        padding: 16px 8px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        text-align: center;
+        border-radius: 17px;
+        font-size: 13px;
+    }
+
+    .selection-icon {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+
+    /* Выбор направления */
+    .genre-btn {
+        min-width: 0;
+        min-height: 88px;
+        padding: 14px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        white-space: nowrap;
+        font-size: clamp(11px, 3.4vw, 14px);
+        border-radius: 16px;
+    }
+
+    /* Основные направления по центру */
+    .genre-btn[data-genre="game"],
+    .genre-btn[data-genre="life"],
+    .genre-btn[data-genre="business"],
+    .genre-btn[data-genre="sport"] {
+        text-align: center;
+        justify-content: center;
+    }
+
+    /* Последнее направление — текст левее */
+    .genre-btn[data-genre="all"] {
+        justify-content: flex-start;
+        text-align: left;
+        padding-left: 15px;
+    }
+
+    .type-screen .hero-note {
+        margin-top: 32px;
+        justify-content: center;
+    }
+}
+
+/* Узкие телефоны */
+@media (max-width: 360px) {
+    .type-screen,
+    .genre-screen {
+        width: calc(100% - 28px);
+    }
+
+    .type-buttons,
+    .genre-buttons {
+        gap: 10px;
+    }
+
+    .type-btn {
+        font-size: 12px;
+    }
+
+    .genre-btn {
+        font-size: 11px;
+    }
+}
