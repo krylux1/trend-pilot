@@ -88,7 +88,8 @@ let ideasCount = Number(localStorage.getItem(COUNT_KEY)) || 0;
 
 // === Восстановление последней идеи ===
 const savedIdeaRaw = localStorage.getItem(IDEA_KEY);
-if (savedIdeaRaw) {
+
+if (savedIdeaRaw && !(ideasCount >= 3 && !isB2B && !isPro)) {
     try {
         currentIdea = JSON.parse(savedIdeaRaw);
         renderIdea(currentIdea);
@@ -639,12 +640,7 @@ button.addEventListener("click", async () => {
         if (typeof data.remaining === "number") {
             ideasCount = 3 - data.remaining;
             localStorage.setItem(COUNT_KEY, ideasCount);
-            if (data.remaining <= 0) {
-    button.disabled = true;
-    button.textContent = "Лимит исчерпан";
-    button.style.opacity = "0.5";
-    button.style.cursor = "not-allowed";
-}
+            
         }
 
         if (user) {
@@ -729,18 +725,18 @@ function initAuth() {
 
             ideasCount = parseInt(localStorage.getItem(COUNT_KEY)) || 0;
 
-            if (ideasCount >= 3) {
-                renderState("⏰", "Идеи на сегодня закончились", "Возвращайся завтра");
+            if (ideasCount >= 3 && !isB2B && !isPro) {
+    renderState("⏰", "Идеи на сегодня закончились", "Возвращайся завтра");
 
-                const mainButton = document.getElementById("ideaButton") || button;
+    const mainButton = document.getElementById("ideaButton") || button;
 
-                if (mainButton) {
-                    mainButton.disabled = true;
-                    mainButton.textContent = "Лимит исчерпан";
-                    mainButton.style.opacity = "0.5";
-                    mainButton.style.cursor = "not-allowed";
-                }
-            }
+    if (mainButton) {
+        mainButton.disabled = true;
+        mainButton.textContent = "Лимит исчерпан";
+        mainButton.style.opacity = "0.5";
+        mainButton.style.cursor = "not-allowed";
+    }
+}
         }
 
         renderSavedIdeas();
@@ -943,12 +939,12 @@ window.addEventListener('load', () => {
             const count = parseInt(localStorage.getItem("trendPilotCount")) || 0;
 
             // Если гость и лимит 3+, выключаем кнопку и пишем текст
-        if (isGuest && count >= 3) {
-            btn.disabled = true;
-            btn.textContent = "Лимит исчерпан";
-            btn.style.opacity = "0.5";
-            btn.style.cursor = "not-allowed";
-        }
+            if (isGuest && count >= 3 && !isB2B && !isPro) {
+    btn.disabled = true;
+    btn.textContent = "Лимит исчерпан";
+    btn.style.opacity = "0.5";
+    btn.style.cursor = "not-allowed";
+}
         } catch (e) {
             // Если вдруг ошибка — мы просто пишем её в консоль, а сайт продолжает работать
             console.log("Ошибка проверки лимита:", e);
