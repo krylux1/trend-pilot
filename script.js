@@ -38,7 +38,11 @@ const TYPE_KEY = "trendPilotType";
 const FEEDBACK_KEY = "trendPilotFeedback";
 const GENRE_KEY = "trendPilotGenre";
 
-let currentGenre = localStorage.getItem(GENRE_KEY) || null;
+let currentGenre = localStorage.getItem(GENRE_KEY) || "all";
+
+if (!localStorage.getItem(GENRE_KEY)) {
+    localStorage.setItem(GENRE_KEY, "all");
+}
 
 let savedIdeas = JSON.parse(localStorage.getItem(SAVED_IDEAS_KEY)) || [];
 let currentIdea = null;
