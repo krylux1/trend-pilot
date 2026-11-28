@@ -2147,3 +2147,92 @@ footer a:hover {
         font-size: 16px !important;
     }
 }
+
+/* =======================================================
+   ЯДЕРНЫЙ ФИКС МОБИЛЬНОЙ ВЕРСТКИ (ПЕРЕБИВАЕТ ВСЁ)
+======================================================= */
+@media (max-width: 700px) {
+    
+    /* 1. Принудительно делаем колонку для обоих экранов */
+    .type-screen,
+    .genre-screen {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: center !important;
+        padding: 40px 16px 60px !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
+        margin: 0 auto !important;
+    }
+
+    /* 2. Выравниваем надпись сверху по центру */
+    .type-screen .hero-eyebrow,
+    .genre-screen .hero-eyebrow {
+        justify-content: center !important;
+        width: 100% !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* 3. Чиним заголовок (запрещаем ему быть широким) */
+    .type-screen .title,
+    .genre-screen .title {
+        font-size: 34px !important;
+        line-height: 1.2 !important;
+        letter-spacing: -1px !important;
+        margin: 0 0 16px 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* 4. Чиним подзаголовок (ставим под заголовком) */
+    .type-screen .subtitle,
+    .genre-screen .subtitle {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        margin: 0 0 30px 0 !important;
+        width: 100% !important;
+        max-width: 340px !important;
+        text-align: center !important;
+    }
+
+    /* 5. Кнопки: строго 2 колонки */
+    .type-buttons,
+    .genre-buttons {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        width: 100% !important;
+        max-width: 400px !important;
+        margin: 0 auto !important;
+    }
+
+    /* 6. Сами кнопки (чтобы не вылезали за экран) */
+    .type-btn,
+    .genre-btn {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        min-height: 90px !important;
+        padding: 12px 8px !important;
+        border-radius: 15px !important;
+        box-sizing: border-box !important;
+        white-space: normal !important; /* Разрешаем тексту переноситься */
+        font-size: 14px !important;
+        gap: 8px !important;
+        margin: 0 !important;
+    }
+
+    /* 7. Иконки внутри кнопок */
+    .selection-icon {
+        margin: 0 !important;
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 16px !important;
+    }
+}
