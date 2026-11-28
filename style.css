@@ -2305,3 +2305,84 @@ footer a:hover {
         height: 110px;
     }
 }
+
+/* CURRENT SETTINGS — обновлённая панель */
+
+.settings-bar {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 14px;
+    margin: 0 auto 30px;
+    max-width: 620px;
+}
+
+.setting-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(18, 25, 43, .55);
+}
+
+.setting-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.setting-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.setting-value {
+    color: #eef3ff;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.settings-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #aebfe0;
+    background: rgba(255,255,255,.035);
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.settings-btn:hover {
+    color: white;
+    border-color: var(--border-hover);
+    background: rgba(91, 135, 255, .1);
+}
+
+.edit-icon {
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .settings-bar {
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 24px;
+    }
+
+    .setting-item {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

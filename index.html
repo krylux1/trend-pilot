@@ -140,27 +140,34 @@
 
 
         <!-- CURRENT SETTINGS -->
-        <div class="settings-bar">
+        <!-- CURRENT SETTINGS -->
+<div class="settings-bar">
 
-            <span id="currentSettings"></span>
-
-            <button
-                id="changeTypeButton"
-                class="settings-btn"
-                type="button"
-            >
-                Изменить формат
-            </button>
-
-            <button
-                id="changeGenreButton"
-                class="settings-btn"
-                type="button"
-            >
-                Изменить нишу
-            </button>
-
+    <div class="setting-item">
+        <div class="setting-info">
+            <span class="setting-label">Формат</span>
+            <span id="currentTypeValue" class="setting-value"></span>
         </div>
+
+        <button id="changeTypeButton" class="settings-btn" type="button" aria-label="Изменить формат">
+            <span>Изменить</span>
+            <span class="edit-icon">↗</span>
+        </button>
+    </div>
+
+    <div class="setting-item">
+        <div class="setting-info">
+            <span class="setting-label">Направление</span>
+            <span id="currentGenreValue" class="setting-value"></span>
+        </div>
+
+        <button id="changeGenreButton" class="settings-btn" type="button" aria-label="Изменить направление">
+            <span>Изменить</span>
+            <span class="edit-icon">↗</span>
+        </button>
+    </div>
+
+</div>
 
 
         <!-- IDEA WORKSPACE -->

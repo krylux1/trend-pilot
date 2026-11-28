@@ -7518,12 +7518,27 @@ genreButtons.forEach(btn => {
 });
 
 function updateSettingsBar() {
-    const typeNames = { video: "Видео", post: "Пост", story: "Сторис", audio: "Аудио" };
-    const genreNames = { all: "Все", life: "Жизненная", game: "Игровая", business: "Бизнес", sport: "Спорт", education: "Образование" };
-    const el = document.getElementById("currentSettings");
-    if (el) {
-        el.textContent = (typeNames[currentType] || "—") + " · " + (genreNames[currentGenre] || "Все");
-    }
+    const typeNames = {
+        video: "Видео",
+        post: "Пост",
+        story: "Сторис",
+        audio: "Аудио"
+    };
+
+    const genreNames = {
+        all: "Все направления",
+        life: "Жизненная",
+        game: "Игры",
+        business: "Бизнес",
+        sport: "Спорт",
+        education: "Образование"
+    };
+
+    const typeEl = document.getElementById("currentTypeValue");
+    const genreEl = document.getElementById("currentGenreValue");
+
+    if (typeEl) typeEl.textContent = typeNames[currentType] || "—";
+    if (genreEl) genreEl.textContent = genreNames[currentGenre] || "Все направления";
 }
 
 
