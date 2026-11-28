@@ -7999,6 +7999,12 @@ button.addEventListener("click", async () => {
         if (typeof data.remaining === "number") {
             ideasCount = 3 - data.remaining;
             localStorage.setItem(COUNT_KEY, ideasCount);
+            if (data.remaining <= 0) {
+    button.disabled = true;
+    button.textContent = "Лимит исчерпан";
+    button.style.opacity = "0.5";
+    button.style.cursor = "not-allowed";
+}
         }
 
         if (user) {
