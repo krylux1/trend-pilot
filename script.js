@@ -7474,6 +7474,8 @@ function showMainContent() {
 if (!currentType) {
     showTypeScreen();
 } else if (!currentGenre) {
+    console.log("Тип:", currentType);
+console.log("Направление:", currentGenre);
     showGenreScreen();
 } else {
     showMainContent();
