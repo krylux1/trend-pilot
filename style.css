@@ -2065,24 +2065,29 @@ footer a:hover {
 }
 
 /* =========================================
-   АБСОЛЮТНЫЙ ФИКС ДЛЯ МОБИЛЬНЫХ (ФИНАЛ)
+   АБСОЛЮТНЫЙ ФИКС ДЛЯ МОБИЛЬНЫХ (v2 - ИСПРАВЛЕН)
 ========================================= */
 @media (max-width: 700px) {
     
-    /* 1. Собираем всё в ровную колонку по центру */
-    .type-screen,
-    .genre-screen {
+    /* 1. Flex-раскладка ТОЛЬКО для видимых экранов */
+    .type-screen:not([style*="display: none"]):not([style*="display:none"]),
+    .genre-screen:not([style*="display: none"]):not([style*="display:none"]) {
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
         justify-content: flex-start !important;
+    }
+
+    /* 2. Общие стили для обоих экранов (без display) */
+    .type-screen,
+    .genre-screen {
         text-align: center !important;
         padding: 40px 15px 60px !important;
         width: 100% !important;
         box-sizing: border-box !important;
     }
 
-    /* 2. Чиним заголовки и подзаголовки */
+    /* 3. Чиним заголовки */
     .type-screen .hero-eyebrow,
     .genre-screen .hero-eyebrow {
         margin-bottom: 15px !important;
@@ -2107,7 +2112,7 @@ footer a:hover {
         max-width: 100% !important;
     }
 
-    /* 3. Кнопки ставим в ровную сетку 2х2 */
+    /* 4. Кнопки в сетку 2х2 */
     .type-buttons,
     .genre-buttons {
         display: grid !important;
@@ -2118,7 +2123,7 @@ footer a:hover {
         margin: 0 auto !important;
     }
 
-    /* 4. Делаем сами кнопки аккуратными */
+    /* 5. Стили кнопок */
     .type-btn,
     .genre-btn {
         display: flex !important;
@@ -2131,11 +2136,10 @@ footer a:hover {
         padding: 12px 8px !important;
         border-radius: 14px !important;
         box-sizing: border-box !important;
-        white-space: normal !important; /* Разрешаем тексту переноситься на новую строку */
+        white-space: normal !important;
         font-size: 14px !important;
     }
 
-    /* 5. Иконки внутри кнопок */
     .selection-icon {
         margin-bottom: 8px !important;
         width: 32px !important;
