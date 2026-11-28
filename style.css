@@ -2148,91 +2148,93 @@ footer a:hover {
     }
 }
 
-/* =======================================================
-   ЯДЕРНЫЙ ФИКС МОБИЛЬНОЙ ВЕРСТКИ (ПЕРЕБИВАЕТ ВСЁ)
-======================================================= */
-@media (max-width: 700px) {
+/* =================================
+   ИДЕАЛЬНЫЙ МОБИЛЬНЫЙ ПОДВАЛ
+================================= */
+@media (max-width: 768px) {
+    .site-footer {
+        padding: 40px 20px 25px;
+        margin-top: 60px;
+    }
+
+    .footer-inner {
+        max-width: 100%;
+    }
+
+    /* Верхняя часть: Бренд сверху, Навигация и Документы в 2 колонки */
+    .footer-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Две колонки для ссылок */
+        gap: 30px 15px; /* Отступ между колонками */
+        padding-bottom: 30px;
+    }
+
+    /* Бренд занимает всю ширину сверху */
+    .footer-brand {
+        grid-column: 1 / -1; 
+        margin-bottom: 10px;
+    }
+
+    .footer-description {
+        max-width: 100%;
+        margin-top: 12px;
+        font-size: 13px;
+    }
+
+    /* Заголовки колонок (Навигация, Документы) */
+    .footer-column-title {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    /* Ссылки */
+    .footer-column a {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 4px;
+    }
+
+    /* Кнопки соцсетей делаем компактными */
+    .footer-social-links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 5px;
+        margin-bottom: 12px;
+    }
+
+    .social-btn {
+        display: inline-flex;
+        width: fit-content;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    /* Нижняя часть (Юр. инфа и Владелец) */
+    .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding-top: 25px;
+    }
+
+    .footer-legal {
+        font-size: 11px;
+        gap: 6px;
+    }
     
-    /* 1. Принудительно делаем колонку для обоих экранов */
-    .type-screen,
-    .genre-screen {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        text-align: center !important;
-        padding: 40px 16px 60px !important;
-        width: 100% !important;
-        max-width: 100vw !important;
-        box-sizing: border-box !important;
-        margin: 0 auto !important;
+    .footer-signature {
+        font-size: 11px;
     }
+}
 
-    /* 2. Выравниваем надпись сверху по центру */
-    .type-screen .hero-eyebrow,
-    .genre-screen .hero-eyebrow {
-        justify-content: center !important;
-        width: 100% !important;
-        margin-bottom: 20px !important;
+/* Для очень узких экранов (менее 380px) */
+@media (max-width: 380px) {
+    .footer-top {
+        gap: 20px 10px;
     }
-
-    /* 3. Чиним заголовок (запрещаем ему быть широким) */
-    .type-screen .title,
-    .genre-screen .title {
-        font-size: 34px !important;
-        line-height: 1.2 !important;
-        letter-spacing: -1px !important;
-        margin: 0 0 16px 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-    }
-
-    /* 4. Чиним подзаголовок (ставим под заголовком) */
-    .type-screen .subtitle,
-    .genre-screen .subtitle {
-        font-size: 15px !important;
-        line-height: 1.5 !important;
-        margin: 0 0 30px 0 !important;
-        width: 100% !important;
-        max-width: 340px !important;
-        text-align: center !important;
-    }
-
-    /* 5. Кнопки: строго 2 колонки */
-    .type-buttons,
-    .genre-buttons {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 12px !important;
-        width: 100% !important;
-        max-width: 400px !important;
-        margin: 0 auto !important;
-    }
-
-    /* 6. Сами кнопки (чтобы не вылезали за экран) */
-    .type-btn,
-    .genre-btn {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-align: center !important;
-        width: 100% !important;
-        min-height: 90px !important;
-        padding: 12px 8px !important;
-        border-radius: 15px !important;
-        box-sizing: border-box !important;
-        white-space: normal !important; /* Разрешаем тексту переноситься */
-        font-size: 14px !important;
-        gap: 8px !important;
-        margin: 0 !important;
-    }
-
-    /* 7. Иконки внутри кнопок */
-    .selection-icon {
-        margin: 0 !important;
-        width: 34px !important;
-        height: 34px !important;
-        font-size: 16px !important;
+    .footer-column a {
+        font-size: 12px;
     }
 }
