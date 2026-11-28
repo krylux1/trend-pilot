@@ -7467,6 +7467,8 @@ function hideGenreScreen() {
 function showMainContent() {
     typeScreen.style.display = "none";
     mainContent.style.display = "block";
+
+    window.scrollTo(0, 0);
 }
 
 if (!currentType) {
