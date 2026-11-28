@@ -2386,3 +2386,175 @@ footer a:hover {
         box-sizing: border-box;
     }
 }
+
+/* =========================================================
+   ФИНАЛЬНЫЙ МАКЕТ ДЛЯ ВЫБОРА ФОРМАТА И НИШИ (ПРОСТОРНЫЙ)
+========================================================= */
+
+/* 1. Компоновка на ПК: текст слева, кнопки справа */
+@media (min-width: 851px) {
+    .type-screen,
+    .genre-screen {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Две равные колонки */
+        align-items: center;
+        gap: 60px;
+        text-align: left;
+        padding: 100px 0;
+        width: min(1100px, calc(100% - 64px)); /* Чуть шире для простора */
+    }
+
+    /* Текст слева */
+    .type-screen > .hero-eyebrow,
+    .type-screen > .title,
+    .type-screen > .subtitle,
+    .genre-screen > .hero-eyebrow,
+    .genre-screen > .title,
+    .genre-screen > .subtitle {
+        grid-column: 1;
+        text-align: left;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .type-screen .hero-eyebrow,
+    .genre-screen .hero-eyebrow {
+        justify-content: flex-start;
+    }
+
+    /* Кнопки справа */
+    .type-buttons,
+    .genre-buttons {
+        grid-column: 2;
+        grid-row: 1 / 4; /* Растягиваем на всю высоту текста */
+        margin: 0;
+        width: 100%;
+        display: grid;
+        gap: 18px;
+    }
+
+    /* Формат: 2 колонки */
+    .type-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Ниша: тоже 2 колонки, чтобы было просторно (3 ряда) */
+    .genre-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Делаем кнопки широкими и высокими */
+    .type-btn,
+    .genre-btn {
+        min-height: 115px;
+        padding: 25px 30px;
+        border-radius: 20px;
+        font-size: 16px;
+        flex-direction: row; /* Иконка слева, текст справа */
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    /* В нишах нет иконок, поэтому центрируем текст */
+    .genre-btn {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .selection-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+    }
+}
+
+/* =========================================================
+   ЕДИНЫЙ СТИЛЬ ДЛЯ ВЫБОРА ФОРМАТА И НИШИ (ДЕСКТОП)
+========================================================= */
+@media (min-width: 851px) {
+    
+    /* 1. Делаем сетку из двух колонок: текст слева, кнопки справа */
+    .type-screen,
+    .genre-screen {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Ровно пополам */
+        align-items: center;
+        gap: 60px;
+        text-align: left;
+        padding: 100px 0;
+        width: min(1100px, calc(100% - 64px));
+        margin: 0 auto;
+    }
+
+    /* 2. Выравниваем текст по левому краю */
+    .type-screen .hero-eyebrow,
+    .genre-screen .hero-eyebrow {
+        justify-content: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .type-screen .title,
+    .genre-screen .title {
+        text-align: left;
+        margin: 0 0 20px 0;
+    }
+
+    .type-screen .subtitle,
+    .genre-screen .subtitle {
+        text-align: left;
+        margin: 0;
+    }
+
+    /* 3. Кнопки ставим в правую колонку */
+    .type-buttons,
+    .genre-buttons {
+        grid-column: 2;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Строго 2 колонки */
+        gap: 16px;
+        margin: 0;
+        width: 100%;
+    }
+
+    /* 4. Стили самих кнопок (одинаковые для обеих страниц) */
+    .type-btn,
+    .genre-btn {
+        display: flex;
+        flex-direction: row; /* Иконка слева, текст справа */
+        align-items: center;
+        justify-content: flex-start;
+        text-align: left;
+        min-height: 110px;
+        padding: 20px 24px;
+        border-radius: 20px;
+        font-size: 16px;
+        font-weight: 600;
+        gap: 16px;
+        background: linear-gradient(145deg, rgba(29, 42, 70, .72), rgba(13, 19, 34, .88));
+        border: 1px solid rgba(148, 174, 255, .13);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 12px 35px rgba(0,0,0,.08);
+        transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .type-btn:hover,
+    .genre-btn:hover {
+        transform: translateY(-5px);
+        border-color: rgba(105, 159, 255, .48);
+        box-shadow: 0 18px 40px rgba(44, 104, 220, .13);
+    }
+
+    /* 5. Иконки внутри кнопок */
+    .selection-icon {
+        flex-shrink: 0;
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        font-size: 20px;
+        background: rgba(99, 139, 255, .13);
+        color: #a9c5ff;
+        margin: 0;
+    }
+}
