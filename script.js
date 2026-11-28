@@ -633,10 +633,13 @@ button.addEventListener("click", async () => {
         localStorage.setItem("trendPilotHistory", JSON.stringify(history));
         localStorage.setItem(IDEA_KEY, JSON.stringify(currentIdea));
 
-        if (typeof data.remaining === "number") {
+       if (typeof data.remaining === "number") {
     ideasCount = 3 - data.remaining;
     localStorage.setItem(COUNT_KEY, ideasCount);
 }
+
+if (user) {
+    await saveUserData();
         }
 
         if (user) {
