@@ -633,13 +633,15 @@ button.addEventListener("click", async () => {
         localStorage.setItem("trendPilotHistory", JSON.stringify(history));
         localStorage.setItem(IDEA_KEY, JSON.stringify(currentIdea));
 
-       if (typeof data.remaining === "number") {
-    ideasCount = 3 - data.remaining;
-    localStorage.setItem(COUNT_KEY, ideasCount);
+        if (typeof data.remaining === "number") {
+            ideasCount = 3 - data.remaining;
+            localStorage.setItem(COUNT_KEY, ideasCount);
+            if (data.remaining <= 0) {
+    button.disabled = true;
+    button.textContent = "Лимит исчерпан";
+    button.style.opacity = "0.5";
+    button.style.cursor = "not-allowed";
 }
-
-if (user) {
-    await saveUserData();
         }
 
         if (user) {
@@ -664,17 +666,10 @@ if (user) {
         console.error(error);
         renderState("⚠️", "Не удалось получить идею", "Попробуй ещё раз");
     } finally {
-    if (ideasCount >= 3 && !isB2B && !isPro) {
-        button.disabled = true;
-        button.textContent = "Лимит исчерпан";
-        button.style.opacity = "0.5";
-        button.style.cursor = "not-allowed";
-    } else {
-        button.disabled = false;
-        button.textContent = "Получить идею";
-        button.style.opacity = "1";
-        button.style.cursor = "pointer";
-    }
+    button.disabled = false;
+    button.textContent = "Получить идею";
+    button.style.opacity = "1";
+    button.style.cursor = "pointer";
 }
 });
 
