@@ -596,9 +596,11 @@ button.addEventListener("click", async () => {
         const data = await response.json();
 
         if (response.status === 429) {
-            renderState("⏰", "Идеи на сегодня закончились", "Возвращайся завтра");
-            return;
-        }
+    ideasCount = 3;
+    localStorage.setItem(COUNT_KEY, ideasCount);
+    renderState("⏰", "Идеи на сегодня закончились", "Возвращайся завтра");
+    return;
+    }
 
         if (!response.ok) {
             throw new Error(data.error || "Ошибка API");
@@ -664,9 +666,18 @@ button.addEventListener("click", async () => {
         console.error(error);
         renderState("⚠️", "Не удалось получить идею", "Попробуй ещё раз");
     } finally {
+    if (ideasCount >= 3 && !isB2B && !isPro) {
+        button.disabled = true;
+        button.textContent = "Лимит исчерпан";
+        button.style.opacity = "0.5";
+        button.style.cursor = "not-allowed";
+    } else {
         button.disabled = false;
         button.textContent = "Получить идею";
+        button.style.opacity = "1";
+        button.style.cursor = "pointer";
     }
+}
 });
 
 // === Сохранить ===
