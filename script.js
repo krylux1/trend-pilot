@@ -598,9 +598,16 @@ button.addEventListener("click", async () => {
         if (response.status === 429) {
     ideasCount = 3;
     localStorage.setItem(COUNT_KEY, ideasCount);
+
     renderState("⏰", "Идеи на сегодня закончились", "Возвращайся завтра");
+
+    button.disabled = true;
+    button.textContent = "Лимит исчерпан";
+    button.style.opacity = "0.5";
+    button.style.cursor = "not-allowed";
+
     return;
-    }
+}
 
         if (!response.ok) {
             throw new Error(data.error || "Ошибка API");
