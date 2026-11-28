@@ -580,6 +580,8 @@ button.addEventListener("click", async () => {
     button.disabled = true;
     button.textContent = "Загружаю...";
 
+    let limitReached = false;
+
     try {
         const user = window.FirebaseAPI?.auth?.currentUser;
         const headers = { "X-Guest-ID": guestId };
@@ -596,11 +598,12 @@ button.addEventListener("click", async () => {
         const data = await response.json();
 
         if (response.status === 429) {
+    limitReached = true;
     ideasCount = 3;
     localStorage.setItem(COUNT_KEY, ideasCount);
     renderState("⏰", "Идеи на сегодня закончились", "Возвращайся завтра");
     return;
-    }
+}
 
         if (!response.ok) {
             throw new Error(data.error || "Ошибка API");
@@ -666,10 +669,17 @@ button.addEventListener("click", async () => {
         console.error(error);
         renderState("⚠️", "Не удалось получить идею", "Попробуй ещё раз");
     } finally {
-    button.disabled = false;
-    button.textContent = "Получить идею";
-    button.style.opacity = "1";
-    button.style.cursor = "pointer";
+    if (limitReached) {
+        button.disabled = true;
+        button.textContent = "Лимит исчерпан";
+        button.style.opacity = "0.5";
+        button.style.cursor = "not-allowed";
+    } else {
+        button.disabled = false;
+        button.textContent = "Получить идею";
+        button.style.opacity = "1";
+        button.style.cursor = "pointer";
+    }
 }
 });
 
