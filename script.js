@@ -37,6 +37,7 @@ const IDEA_KEY = "trendPilotIdea";
 const TYPE_KEY = "trendPilotType";
 const FEEDBACK_KEY = "trendPilotFeedback";
 const GENRE_KEY = "trendPilotGenre";
+const LIMIT_KEY = "trendPilotLimitReached";
 
 let currentGenre = localStorage.getItem(GENRE_KEY) || "all";
 
@@ -87,13 +88,16 @@ const today = new Date().toISOString().split("T")[0];
 if (localStorage.getItem(DATE_KEY) !== today) {
     localStorage.setItem(DATE_KEY, today);
     localStorage.setItem(COUNT_KEY, 0);
+    localStorage.removeItem(LIMIT_KEY);
 }
+
 let ideasCount = Number(localStorage.getItem(COUNT_KEY)) || 0;
+let limitReachedToday = localStorage.getItem(LIMIT_KEY) === "true";
 
 // === Восстановление последней идеи ===
 const savedIdeaRaw = localStorage.getItem(IDEA_KEY);
 
-if (savedIdeaRaw && !(ideasCount >= 3 && !isB2B && !isPro)) {
+if (savedIdeaRaw && !limitReachedToday) {
     try {
         currentIdea = JSON.parse(savedIdeaRaw);
         renderIdea(currentIdea);
@@ -133,7 +137,7 @@ console.log("Направление:", currentGenre);
 } else {
     showMainContent();
     updateSettingsBar();
-    if (ideasCount >= 3 && !isB2B && !isPro) {
+    if (limitReachedToday && !isB2B && !isPro) {
         renderState("⏰", "Идеи на сегодня закончились", "Возвращайся завтра");
     } else if (!currentIdea) {
         renderState("🎯", "Здесь появится идея", "Нажми «Получить идею»");
@@ -604,8 +608,13 @@ button.addEventListener("click", async () => {
 
         if (response.status === 429) {
     limitReached = true;
+    limitReachedToday = true;
+
+    localStorage.setItem(LIMIT_KEY, "true");
+    localStorage.setItem(COUNT_KEY, 3);
+
     ideasCount = 3;
-    localStorage.setItem(COUNT_KEY, ideasCount);
+
     renderState("⏰", "Идеи на сегодня закончились", "Возвращайся завтра");
     return;
 }
@@ -729,7 +738,7 @@ function initAuth() {
 
             ideasCount = parseInt(localStorage.getItem(COUNT_KEY)) || 0;
 
-            if (ideasCount >= 3 && !isB2B && !isPro) {
+            if (limitReachedToday && !isB2B && !isPro) {
     renderState("⏰", "Идеи на сегодня закончились", "Возвращайся завтра");
 
     const mainButton = document.getElementById("ideaButton") || button;
@@ -943,7 +952,7 @@ window.addEventListener('load', () => {
             const count = parseInt(localStorage.getItem("trendPilotCount")) || 0;
 
             // Если гость и лимит 3+, выключаем кнопку и пишем текст
-            if (isGuest && count >= 3 && !isB2B && !isPro) {
+            if (isGuest && localStorage.getItem(LIMIT_KEY) === "true" && !isB2B && !isPro) {
     btn.disabled = true;
     btn.textContent = "Лимит исчерпан";
     btn.style.opacity = "0.5";
