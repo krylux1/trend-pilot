@@ -600,7 +600,9 @@ button.addEventListener("click", async () => {
         }
 
         const response = await fetch(
-            `${API_URL}/ideas?type=${encodeURIComponent(currentType)}&genre=all`,
+            
+        `${API_URL}/ideas?type=${encodeURIComponent(currentType)}&genre=${encodeURIComponent(currentGenre)}`,
+
             { headers }
         );
 
