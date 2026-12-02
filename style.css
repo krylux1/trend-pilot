@@ -2516,3 +2516,32 @@ footer a:hover {
     padding: 12px 16px !important;
     font-size: 14px !important; 
 }
+
+/* HEADER LOGO */
+
+/* Убираем старую голубую подложку логотипа */
+.brand-mark {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* FOOTER LOGO */
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.footer-logo-image {
+    display: block;
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
