@@ -767,17 +767,18 @@ window.addEventListener("load", () => {
 function updateProUI(isProStatus) {
     const proSection = document.getElementById("proSection");
     const proActiveSection = document.getElementById("proActiveSection");
-    
+
     if (!proSection || !proActiveSection) return;
 
     if (isProStatus) {
-        proSection.style.display = "none";
-        proActiveSection.style.display = "block";
+        proSection.style.setProperty("display", "none", "important");
+        proActiveSection.style.setProperty("display", "block", "important");
     } else {
-        proSection.style.display = "block";
-        proActiveSection.style.display = "none";
+        proSection.style.setProperty("display", "block", "important");
+        proActiveSection.style.setProperty("display", "none", "important");
     }
 }
+
 
 function loadUserData(uid) {
     const { db, doc, setDoc, auth, onSnapshot } = window.FirebaseAPI;
@@ -808,11 +809,11 @@ function loadUserData(uid) {
 
                 const proDateElement = document.getElementById("proUntilDate");
 
-                if (proDateElement) {
-                    proDateElement.textContent = isPro
-                        ? `Подписка активна до: ${proUntilDate.toLocaleDateString("ru-RU")}`
-                        : "";
-                }
+            if (proDateElement) {
+                proDateElement.textContent = isPro
+                    ? proUntilDate.toLocaleDateString("ru-RU")
+                    : "";
+            }
 
             } else {
                 const email = auth?.currentUser?.email || null;
