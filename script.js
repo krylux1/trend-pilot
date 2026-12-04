@@ -918,7 +918,7 @@ if (payBtn) {
         if (data.confirmation_url) {
         window.location.href = data.confirmation_url;
         } else {
-                console.error("Ответ сервера:", data);
+                console.error("Ответ сервера:", JSON.stringify(data, null, 2));
                 throw new Error(data.description || data.error || "Не удалось создать платёж");
             }
         } catch (e) {
