@@ -915,12 +915,13 @@ if (payBtn) {
             throw new Error(data.error || `Ошибка сервера: ${response.status}`);
             }
 
-        if (data.confirmation_url) {
-        window.location.href = data.confirmation_url;
+        if (data.confirmation?.confirmation_url) {
+        window.location.href = data.confirmation.confirmation_url;
         } else {
-                console.error("Ответ сервера:", JSON.stringify(data, null, 2));
-                throw new Error(data.description || data.error || "Не удалось создать платёж");
-            }
+        console.error("Ответ сервера:", data);
+        throw new Error(data.error || data.description || "Ссылка на оплату не получена");
+    }
+    
         } catch (e) {
             console.error("Ошибка оплаты:", e);
             alert("Не удалось создать платёж: " + e.message);
