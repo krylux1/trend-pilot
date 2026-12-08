@@ -774,7 +774,7 @@ function updateProUI(isProStatus) {
         proSection.style.setProperty("display", "none", "important");
         proActiveSection.style.setProperty("display", "block", "important");
     } else {
-        proSection.style.setProperty("display", "block", "important");
+        proSection.style.setProperty("display", "flex", "important");
         proActiveSection.style.setProperty("display", "none", "important");
     }
 }
