@@ -2904,19 +2904,15 @@ footer a:hover {
 /* MENU LOGOUT BUTTON */
 
 .main-menu > .menu-item--logout {
+    width: 100%;
     min-height: 46px;
     flex-shrink: 0;
     justify-content: center;
     margin-top: 12px;
-    border: 1px solid rgba(255, 120, 120, .2);
     border-radius: 12px;
     background: rgba(255, 100, 100, .07);
+    border: 1px solid rgba(255, 120, 120, .2);
     color: #ff9292;
     font-size: 13px;
     font-weight: 600;
-}
-
-.main-menu > .menu-item--logout:hover {
-    background: rgba(255, 100, 100, .13);
-    border-color: rgba(255, 120, 120, .35);
 }
