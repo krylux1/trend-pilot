@@ -2963,9 +2963,9 @@ a.auth-document-link:visited {
 }
 
 a.auth-document-link:hover {
-    color: #55d9e8 !important;
+    color: #c4a0ff !important;
     text-shadow:
-        0 0 6px rgba(85, 217, 232, .9),
-        0 0 14px rgba(85, 217, 232, .7),
-        0 0 24px rgba(85, 217, 232, .5) !important;
+        0 0 6px rgba(160, 100, 255, .8),
+        0 0 14px rgba(160, 100, 255, .7),
+        0 0 24px rgba(160, 100, 255, .45) !important;
 }
