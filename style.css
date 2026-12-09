@@ -2756,13 +2756,6 @@ footer a:hover {
     }
 }
 
-@media (min-width: 701px) {
-    .menu-toggle,
-    .menu-overlay,
-    .main-menu {
-        display: none !important;
-    }
-}
 
 /* === DOCUMENTS ACCORDION === */
 

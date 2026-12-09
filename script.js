@@ -1022,7 +1022,14 @@ const createIdeaMenuButton = mainMenu?.querySelector('[data-menu-action="create"
 if (createIdeaMenuButton) {
     createIdeaMenuButton.addEventListener("click", () => {
         closeSideMenu();
-        showTypeScreen();
+
+        if (currentType && currentGenre) {
+            showMainContent();
+        } else if (currentType) {
+            showGenreScreen();
+        } else {
+            showTypeScreen();
+        }
     });
 }
 
