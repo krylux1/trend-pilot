@@ -2547,7 +2547,7 @@ footer a:hover {
 }
 
 
-/* === HEADER BURGER MENU === */
+/* === TREND PILOT SIDE MENU === */
 
 .menu-toggle {
     display: none;
@@ -2562,7 +2562,7 @@ footer a:hover {
     justify-content: center;
     align-items: center;
     gap: 5px;
-    z-index: 22;
+    z-index: 1002;
 }
 
 .menu-toggle span {
@@ -2574,37 +2574,177 @@ footer a:hover {
     transition: transform .25s ease, opacity .2s ease;
 }
 
+/* Overlay */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .58);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+    z-index: 1000;
+}
+
+.menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Sidebar */
+
 .main-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 18px;
-    width: 220px;
-    padding: 10px;
-    border: 1px solid rgba(148, 174, 255, .14);
-    border-radius: 16px;
-    background: #101727;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, .35);
-    z-index: 21;
-}
-
-.main-menu a {
-    display: block;
-    padding: 13px 14px;
-    border-radius: 10px;
-    color: #eaf0ff;
-    text-decoration: none;
-    font-size: 14px;
-    transition: background .2s ease;
-}
-
-.main-menu a:hover {
-    background: rgba(99, 139, 255, .12);
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    max-width: 88vw;
+    height: 100dvh;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    background: #0d1220;
+    border-left: 1px solid rgba(148, 174, 255, .12);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, .35);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform .28s ease, visibility .28s ease;
+    z-index: 1001;
+    overflow-y: auto;
 }
 
 .main-menu.open {
-    display: block;
+    transform: translateX(0);
+    visibility: visible;
 }
+
+/* Menu header */
+
+.menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 22px;
+}
+
+.menu-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #eaf0ff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.menu-close {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(148, 174, 255, .14);
+    border-radius: 10px;
+    background: rgba(18, 25, 43, .75);
+    color: #eaf0ff;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Sections */
+
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-divider {
+    height: 1px;
+    margin: 14px 0;
+    background: rgba(148, 174, 255, .12);
+    flex-shrink: 0;
+}
+
+.menu-item {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #dce5fa;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.menu-item:hover {
+    background: rgba(99, 139, 255, .10);
+    color: #ffffff;
+}
+
+.menu-item > span {
+    width: 20px;
+    color: #8daaff;
+    font-size: 17px;
+    text-align: center;
+}
+
+.menu-item--pro {
+    color: #8fbaff;
+}
+
+.menu-item--pro > span {
+    color: #55d9e8;
+}
+
+.menu-item--logout {
+    color: #ff9292;
+}
+
+.menu-item--logout > span {
+    color: #ff9292;
+}
+
+/* Documents */
+
+.menu-documents {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.menu-documents > a {
+    padding: 8px 12px 8px 44px;
+    color: #8996ae;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.menu-documents > a:hover {
+    color: #dce5fa;
+}
+
+.menu-spacer {
+    flex: 1;
+    min-height: 20px;
+}
+
+/* Mobile */
 
 @media (max-width: 700px) {
     .menu-toggle {
@@ -2618,6 +2758,7 @@ footer a:hover {
 
 @media (min-width: 701px) {
     .menu-toggle,
+    .menu-overlay,
     .main-menu {
         display: none !important;
     }

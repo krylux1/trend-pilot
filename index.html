@@ -20,6 +20,8 @@
 <body class="main-page">
     
 <!-- HEADER -->
+
+<!-- HEADER -->
 <header>
     <a href="/" class="brand" aria-label="Trend Pilot">
         <img src="/image/logo-header.png" alt="" class="brand-mark">
@@ -43,16 +45,94 @@
         <span></span>
         <span></span>
     </button>
-
-    <nav class="main-menu" id="mainMenu">
-        <a href="#typeScreen">Главная</a>
-        <a href="#proSection">Тарифы</a>
-        <a href="b2b.html">Team</a>
-        <a href="https://t.me/aneolead" target="_blank" rel="noopener noreferrer">
-            Поддержка
-        </a>
-    </nav>
 </header>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- SIDE MENU -->
+<aside class="main-menu" id="mainMenu" aria-hidden="true">
+
+    <div class="menu-header">
+        <a href="/" class="menu-brand">
+            <img src="/image/logo-header.png" alt="" class="menu-logo">
+            <span>Trend Pilot</span>
+        </a>
+
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">
+            ×
+        </button>
+    </div>
+
+    <div class="menu-section">
+        <button class="menu-item" type="button" data-menu-action="create">
+            <span>✦</span>
+            Создать идею
+        </button>
+
+        <button class="menu-item" type="button" data-menu-action="saved">
+            <span>▣</span>
+            Сохранённые идеи
+        </button>
+    </div>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-section">
+        <button class="menu-item" type="button" data-menu-action="profile">
+            <span>◉</span>
+            Мой профиль
+        </button>
+
+        <button class="menu-item" type="button" data-menu-action="settings">
+            <span>⚙</span>
+            Настройки
+        </button>
+    </div>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-section">
+        <button class="menu-item menu-item--pro" type="button" data-menu-action="pro">
+            <span>✧</span>
+            Trend Pilot Pro
+        </button>
+    </div>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-section">
+        <a class="menu-item" href="https://t.me/aneolead"
+           target="_blank" rel="noopener noreferrer">
+            <span>↗</span>
+            Помощь и поддержка
+        </a>
+
+        <div class="menu-documents">
+            <div class="menu-item">
+                <span>▤</span>
+                Документы
+            </div>
+
+            <a href="/terms.html">Публичная оферта</a>
+            <a href="/privacy.html">Политика конфиденциальности</a>
+            <a href="/consent.html">Согласие на обработку данных</a>
+        </div>
+    </div>
+
+    <div class="menu-spacer"></div>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-section">
+        <button class="menu-item menu-item--logout" type="button" data-menu-action="logout">
+            <span>↪</span>
+            Выйти из аккаунта
+        </button>
+    </div>
+
+</aside>
+
 
 
     <!-- FORMAT SELECTION -->

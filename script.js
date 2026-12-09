@@ -969,39 +969,45 @@ window.addEventListener('load', () => {
     }, 1000); 
 });
 
-
-// === HEADER BURGER MENU ===
+// === TREND PILOT SIDE MENU ===
 
 const menuToggle = document.getElementById("menuToggle");
 const mainMenu = document.getElementById("mainMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+const menuClose = document.getElementById("menuClose");
 
-if (menuToggle && mainMenu) {
-    menuToggle.addEventListener("click", () => {
-        const isOpen = mainMenu.classList.toggle("open");
+function openSideMenu() {
+    mainMenu.classList.add("open");
+    menuOverlay.classList.add("open");
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Закрыть меню" : "Открыть меню"
-        );
+    menuToggle.setAttribute("aria-expanded", "true");
+    mainMenu.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+}
+
+function closeSideMenu() {
+    mainMenu.classList.remove("open");
+    menuOverlay.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    mainMenu.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+}
+
+if (menuToggle && mainMenu && menuOverlay && menuClose) {
+    menuToggle.addEventListener("click", openSideMenu);
+    menuClose.addEventListener("click", closeSideMenu);
+    menuOverlay.addEventListener("click", closeSideMenu);
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeSideMenu();
+        }
     });
 
     mainMenu.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            mainMenu.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.setAttribute("aria-label", "Открыть меню");
-        });
-    });
-
-    document.addEventListener("click", event => {
-        if (
-            !menuToggle.contains(event.target) &&
-            !mainMenu.contains(event.target)
-        ) {
-            mainMenu.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.setAttribute("aria-label", "Открыть меню");
-        }
+        link.addEventListener("click", closeSideMenu);
     });
 }
