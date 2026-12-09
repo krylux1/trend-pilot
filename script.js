@@ -109,7 +109,10 @@ if (savedIdeaRaw && !limitReachedToday) {
 // === Экраны ===
 function showTypeScreen() {
     typeScreen.style.display = "flex";
+    genreScreen.style.display = "none";
     mainContent.style.display = "none";
+
+    window.scrollTo(0, 0);
 }
 function showGenreScreen() {
     typeScreen.style.display = "none";
@@ -328,6 +331,16 @@ if (!auth || !auth.currentUser) {
                 <div style="height:1px;background:#333;flex:1;"></div>
             </div>
 
+            <label id="googleConsentWrap" style="display:flex;align-items:flex-start;gap:8px;
+    color:#888;font-size:11px;line-height:1.45;margin-bottom:12px;">
+    <input type="checkbox" id="googlePrivacyConsent" style="margin-top:2px;flex-shrink:0;">
+    <span>
+        Согласен на обработку персональных данных и ознакомлен с
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;">политикой</a>
+        и <a href="/consent.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;">согласием</a>.
+    </span>
+        </label>
+
             <button type="button" id="googleLogin" class="auth-btn" style="width:100%;">
                 <svg width="18" height="18" viewBox="0 0 48 48"
                     style="vertical-align:middle;margin-right:8px;">
@@ -476,11 +489,12 @@ if (!auth || !auth.currentUser) {
 
     document.getElementById("googleLogin").addEventListener("click", async () => {
         try {
-            const accepted = window.confirm(
-                "Продолжая, вы соглашаетесь на обработку персональных данных и подтверждаете ознакомление с Политикой конфиденциальности и Согласием на обработку персональных данных."
-            );
+            const googleConsentCheckbox = document.getElementById("googlePrivacyConsent");
 
-            if (!accepted) return;
+            if (!googleConsentCheckbox.checked) {
+            showMessage("Подтверди согласие на обработку данных.", "#ff7777");
+            return;
+            }
 
             const { GoogleAuthProvider, signInWithPopup } = window.FirebaseAPI;
             const provider = new GoogleAuthProvider();
@@ -507,20 +521,7 @@ if (!auth || !auth.currentUser) {
     userName.classList.add("user-name");
     userName.textContent = user.displayName || user.email || "Пользователь";
 
-    const logoutBtn = document.createElement("button");
-    logoutBtn.classList.add("logout-btn");
-    logoutBtn.textContent = "Выйти";
-    logoutBtn.addEventListener("click", async () => {
-        const { signOut } = window.FirebaseAPI;
-        try {
-            await signOut(auth);
-        } catch (e) {
-            console.error("Ошибка выхода:", e.message);
-        }
-    });
-
     header.appendChild(userName);
-    header.appendChild(logoutBtn);
     savedIdeasElement.appendChild(header);
 
     // 3. Если идей нет — сообщение
@@ -754,7 +755,18 @@ function initAuth() {
 }
         }
 
-        renderSavedIdeas();
+                renderSavedIdeas();
+
+        if (user && sessionStorage.getItem("returnToProfile") === "true") {
+            sessionStorage.removeItem("returnToProfile");
+
+            savedSection.style.display = "none";
+            profileScreen.style.display = "block";
+
+            renderProfile();
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
     });
 }
 
@@ -814,6 +826,10 @@ function loadUserData(uid) {
                     ? proUntilDate.toLocaleDateString("ru-RU")
                     : "";
             }
+
+            if (profileScreen?.style.display === "block") {
+        renderProfile();
+        }
 
             } else {
                 const email = auth?.currentUser?.email || null;
@@ -1012,6 +1028,24 @@ if (menuToggle && mainMenu && menuOverlay && menuClose) {
     });
 }
 
+// === MENU ACTION: CREATE IDEA ===
+
+const createIdeaMenuButton = mainMenu?.querySelector('[data-menu-action="create"]');
+
+if (createIdeaMenuButton) {
+    createIdeaMenuButton.addEventListener("click", () => {
+        closeSideMenu();
+
+        if (currentType && currentGenre) {
+            showMainContent();
+        } else if (currentType) {
+            showGenreScreen();
+        } else {
+            showTypeScreen();
+        }
+    });
+}
+
 // === DOCUMENTS ACCORDION ===
 
 const documentsToggle = document.getElementById("documentsToggle");
@@ -1023,5 +1057,162 @@ if (documentsToggle && documentsList) {
 
         documentsToggle.setAttribute("aria-expanded", String(!isOpen));
         documentsList.classList.toggle("open", !isOpen);
+    });
+}
+
+// === SAVED IDEAS SCREEN ===
+
+const savedSection = document.querySelector(".saved-section");
+const savedMenuButton = mainMenu?.querySelector('[data-menu-action="saved"]');
+const createMenuButton = mainMenu?.querySelector('[data-menu-action="create"]');
+
+if (savedMenuButton && savedSection) {
+    savedMenuButton.addEventListener("click", () => {
+        closeSideMenu();
+
+        document.getElementById("typeScreen").style.display = "none";
+        document.getElementById("genreScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "none";
+
+        savedSection.style.display = "block";
+
+        renderSavedIdeas();
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+if (createMenuButton && savedSection) {
+    createMenuButton.addEventListener("click", () => {
+        savedSection.style.display = "none";
+    });
+}
+
+
+// === PROFILE SCREEN ===
+
+const profileScreen = document.getElementById("profileScreen");
+const profileMenuButton = mainMenu?.querySelector('[data-menu-action="profile"]');
+const profileBackButton = document.getElementById("profileBackButton");
+
+function renderProfile() {
+    const user = window.FirebaseAPI?.auth?.currentUser;
+
+    const profileLoginButton = document.getElementById("profileLoginButton");
+    const profileLogoutButton = document.getElementById("profileLogoutButton");
+
+    if (profileLoginButton) {
+        profileLoginButton.style.display = user ? "none" : "block";
+    }
+
+    if (profileLogoutButton) {
+        profileLogoutButton.style.display = user ? "flex" : "none";
+    }
+
+    document.getElementById("profileEmail").textContent =
+        user?.displayName || user?.email || "Не выполнен вход";
+
+    document.getElementById("profilePlan").textContent =
+        user ? (isPro ? "Trend Pilot Pro" : "Бесплатный план") : "Гостевой доступ";
+
+    document.getElementById("profileUntil").textContent =
+        user && isPro
+            ? (document.getElementById("proUntilDate")?.textContent || "Загрузка...")
+            : "—";
+}
+
+if (profileMenuButton && profileScreen) {
+    profileMenuButton.addEventListener("click", () => {
+        closeSideMenu();
+
+        typeScreen.style.display = "none";
+        genreScreen.style.display = "none";
+        mainContent.style.display = "none";
+        savedSection.style.display = "none";
+
+        profileScreen.style.display = "block";
+
+        renderProfile();
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+if (profileBackButton && profileScreen) {
+    profileBackButton.addEventListener("click", () => {
+        profileScreen.style.display = "none";
+
+        if (currentType && currentGenre) {
+            showMainContent();
+        } else if (currentType) {
+            showGenreScreen();
+        } else {
+            showTypeScreen();
+        }
+    });
+}
+
+if (createMenuButton && profileScreen) {
+    createMenuButton.addEventListener("click", () => {
+        profileScreen.style.display = "none";
+    });
+}
+
+if (savedMenuButton && profileScreen) {
+    savedMenuButton.addEventListener("click", () => {
+        profileScreen.style.display = "none";
+    });
+}
+
+const profileLoginButton = document.getElementById("profileLoginButton");
+
+if (profileLoginButton) {
+    profileLoginButton.addEventListener("click", () => {
+        profileScreen.style.display = "none";
+        sessionStorage.setItem("returnToProfile", "true");
+
+        typeScreen.style.display = "none";
+        genreScreen.style.display = "none";
+        mainContent.style.display = "none";
+
+        savedSection.style.display = "block";
+
+        renderSavedIdeas();
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+
+// === PROFILE LOGOUT ===
+
+const profileLogoutButton = document.getElementById("profileLogoutButton");
+
+if (profileLogoutButton) {
+    profileLogoutButton.addEventListener("click", async () => {
+        const { auth, signOut } = window.FirebaseAPI;
+
+        try {
+            profileLogoutButton.disabled = true;
+
+            await signOut(auth);
+
+            profileScreen.style.display = "none";
+            savedSection.style.display = "none";
+
+            isPro = false;
+            savedIdeas = [];
+
+            localStorage.removeItem(SAVED_IDEAS_KEY);
+
+            showTypeScreen();
+
+            console.log("Пользователь вышел из аккаунта");
+        } catch (error) {
+            console.error("Ошибка выхода:", error);
+            alert("Не удалось выйти из аккаунта. Попробуй ещё раз.");
+        } finally {
+            profileLogoutButton.disabled = false;
+        }
     });
 }
