@@ -127,12 +127,6 @@
 
     <div class="menu-divider"></div>
 
-    <div class="menu-section">
-        <button class="menu-item menu-item--logout" type="button" data-menu-action="logout">
-            <span>↪</span>
-            Выйти из аккаунта
-        </button>
-    </div>
 
 </aside>
 
@@ -427,6 +421,11 @@
             ← Вернуться
         </button>
 
+        <button id="profileLogoutButton" class="settings-btn menu-item--logout" type="button" style="display:none;">
+    <span>↪</span>
+    Выйти из аккаунта
+    </button>
+
         <div class="section-heading">
             <div>
                 <span class="workspace-label">YOUR ACCOUNT</span>
@@ -462,6 +461,11 @@
 
     <button id="profileLoginButton" class="settings-btn" type="button" style="display:none;">
         Войти в аккаунт
+    </button>
+    
+    <button id="profileLogoutButton" class="settings-btn menu-item--logout" type="button" style="display:none;">
+    <span>↪</span>
+    Выйти из аккаунта
     </button>
 </div>
 

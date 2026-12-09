@@ -521,20 +521,7 @@ if (!auth || !auth.currentUser) {
     userName.classList.add("user-name");
     userName.textContent = user.displayName || user.email || "Пользователь";
 
-    const logoutBtn = document.createElement("button");
-    logoutBtn.classList.add("logout-btn");
-    logoutBtn.textContent = "Выйти";
-    logoutBtn.addEventListener("click", async () => {
-        const { signOut } = window.FirebaseAPI;
-        try {
-            await signOut(auth);
-        } catch (e) {
-            console.error("Ошибка выхода:", e.message);
-        }
-    });
-
     header.appendChild(userName);
-    header.appendChild(logoutBtn);
     savedIdeasElement.appendChild(header);
 
     // 3. Если идей нет — сообщение
@@ -1112,9 +1099,14 @@ function renderProfile() {
     const user = window.FirebaseAPI?.auth?.currentUser;
 
     const profileLoginButton = document.getElementById("profileLoginButton");
+    const profileLogoutButton = document.getElementById("profileLogoutButton");
 
     if (profileLoginButton) {
-    profileLoginButton.style.display = user ? "none" : "block";
+        profileLoginButton.style.display = user ? "none" : "block";
+    }
+
+    if (profileLogoutButton) {
+        profileLogoutButton.style.display = user ? "flex" : "none";
     }
 
     document.getElementById("profileEmail").textContent =
@@ -1192,20 +1184,18 @@ if (profileLoginButton) {
 }
 
 
-// === LOGOUT ===
+// === PROFILE LOGOUT ===
 
-const logoutMenuButton = mainMenu?.querySelector('[data-menu-action="logout"]');
+const profileLogoutButton = document.getElementById("profileLogoutButton");
 
-if (logoutMenuButton) {
-    logoutMenuButton.addEventListener("click", async () => {
+if (profileLogoutButton) {
+    profileLogoutButton.addEventListener("click", async () => {
         const { auth, signOut } = window.FirebaseAPI;
 
         try {
-            logoutMenuButton.disabled = true;
+            profileLogoutButton.disabled = true;
 
             await signOut(auth);
-
-            closeSideMenu();
 
             profileScreen.style.display = "none";
             savedSection.style.display = "none";
@@ -1222,7 +1212,7 @@ if (logoutMenuButton) {
             console.error("Ошибка выхода:", error);
             alert("Не удалось выйти из аккаунта. Попробуй ещё раз.");
         } finally {
-            logoutMenuButton.disabled = false;
+            profileLogoutButton.disabled = false;
         }
     });
 }
