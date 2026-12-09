@@ -435,23 +435,35 @@
         </div>
 
         <div class="profile-content">
-
-            <div class="profile-item">
-                <span class="setting-label">Аккаунт</span>
-                <span id="profileEmail" class="setting-value">Загрузка...</span>
-            </div>
-
-            <div class="profile-item">
-                <span class="setting-label">Подписка</span>
-                <span id="profilePlan" class="setting-value">Загрузка...</span>
-            </div>
-
-            <div class="profile-item">
-                <span class="setting-label">Действует до</span>
-                <span id="profileUntil" class="setting-value">—</span>
-            </div>
-
+    <div class="profile-header">
+        <div class="profile-avatar">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M4.5 20C4.5 16.4 7.5 13.5 12 13.5C16.5 13.5 19.5 16.4 19.5 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    </div>
+        <div class="profile-account">
+            <span class="profile-account-title">Учётная запись</span>
+            <span id="profileEmail" class="setting-value">Загрузка...</span>
         </div>
+    </div>
+
+    <div class="profile-details">
+        <div class="profile-item">
+            <span class="setting-label">Подписка</span>
+            <span id="profilePlan" class="setting-value">Загрузка...</span>
+        </div>
+
+        <div class="profile-item">
+            <span class="setting-label">Действует до</span>
+            <span id="profileUntil" class="setting-value">—</span>
+        </div>
+    </div>
+
+    <button id="profileLoginButton" class="settings-btn" type="button" style="display:none;">
+        Войти в аккаунт
+    </button>
+</div>
 
     </section>
 

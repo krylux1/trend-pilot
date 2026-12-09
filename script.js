@@ -331,6 +331,16 @@ if (!auth || !auth.currentUser) {
                 <div style="height:1px;background:#333;flex:1;"></div>
             </div>
 
+            <label id="googleConsentWrap" style="display:flex;align-items:flex-start;gap:8px;
+    color:#888;font-size:11px;line-height:1.45;margin-bottom:12px;">
+    <input type="checkbox" id="googlePrivacyConsent" style="margin-top:2px;flex-shrink:0;">
+    <span>
+        Согласен на обработку персональных данных и ознакомлен с
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;">политикой</a>
+        и <a href="/consent.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;">согласием</a>.
+    </span>
+        </label>
+
             <button type="button" id="googleLogin" class="auth-btn" style="width:100%;">
                 <svg width="18" height="18" viewBox="0 0 48 48"
                     style="vertical-align:middle;margin-right:8px;">
@@ -479,11 +489,12 @@ if (!auth || !auth.currentUser) {
 
     document.getElementById("googleLogin").addEventListener("click", async () => {
         try {
-            const accepted = window.confirm(
-                "Продолжая, вы соглашаетесь на обработку персональных данных и подтверждаете ознакомление с Политикой конфиденциальности и Согласием на обработку персональных данных."
-            );
+            const googleConsentCheckbox = document.getElementById("googlePrivacyConsent");
 
-            if (!accepted) return;
+            if (!googleConsentCheckbox.checked) {
+            showMessage("Подтверди согласие на обработку данных.", "#ff7777");
+            return;
+            }
 
             const { GoogleAuthProvider, signInWithPopup } = window.FirebaseAPI;
             const provider = new GoogleAuthProvider();
@@ -1085,6 +1096,12 @@ const profileBackButton = document.getElementById("profileBackButton");
 function renderProfile() {
     const user = window.FirebaseAPI?.auth?.currentUser;
 
+    const profileLoginButton = document.getElementById("profileLoginButton");
+
+    if (profileLoginButton) {
+    profileLoginButton.style.display = user ? "none" : "block";
+    }
+
     document.getElementById("profileEmail").textContent =
         user?.displayName || user?.email || "Не выполнен вход";
 
@@ -1137,5 +1154,23 @@ if (createMenuButton && profileScreen) {
 if (savedMenuButton && profileScreen) {
     savedMenuButton.addEventListener("click", () => {
         profileScreen.style.display = "none";
+    });
+}
+
+const profileLoginButton = document.getElementById("profileLoginButton");
+
+if (profileLoginButton) {
+    profileLoginButton.addEventListener("click", () => {
+        profileScreen.style.display = "none";
+
+        typeScreen.style.display = "none";
+        genreScreen.style.display = "none";
+        mainContent.style.display = "none";
+
+        savedSection.style.display = "block";
+
+        renderSavedIdeas();
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
     });
 }
