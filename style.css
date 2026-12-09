@@ -2915,7 +2915,7 @@ footer a:hover {
 }
 
 /* =========================================================
-   КНОПКИ В ПРОФИЛЕ (ОДИНАКОВЫЙ РАЗМЕР)
+   ЖЕСТКИЙ ФИКС ДЛЯ КНОПОК В ПРОФИЛЕ
 ========================================================= */
 #profileScreen .profile-content #profileLoginButton,
 #profileScreen .profile-content #profileLogoutButton {
@@ -2924,20 +2924,25 @@ footer a:hover {
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 46px;
-    min-height: 46px;
-    margin-top: 12px;
-    padding: 7px 9px;
-    border-radius: 8px;
+    height: 48px; /* Сделал чуть выше, чтобы было удобно нажимать пальцем */
+    margin-top: 15px;
+    padding: 0;
+    border-radius: 10px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    line-height: normal;
+    transition: 0.2s ease;
     cursor: pointer;
-    transition: .2s ease;
 }
 
-/* Стиль кнопки Выйти */
+/* Стиль кнопки Войти (как на втором фото) */
+#profileScreen .profile-content #profileLoginButton {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(148, 174, 255, 0.2);
+}
+
+/* Стиль кнопки Выйти (такой же размер, но красный текст и легкий красный фон) */
 #profileScreen .profile-content #profileLogoutButton {
     color: #ff9292;
     background: rgba(255, 100, 100, 0.05);
