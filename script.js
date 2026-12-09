@@ -109,7 +109,10 @@ if (savedIdeaRaw && !limitReachedToday) {
 // === Экраны ===
 function showTypeScreen() {
     typeScreen.style.display = "flex";
+    genreScreen.style.display = "none";
     mainContent.style.display = "none";
+
+    window.scrollTo(0, 0);
 }
 function showGenreScreen() {
     typeScreen.style.display = "none";
