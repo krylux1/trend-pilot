@@ -840,6 +840,10 @@ function loadUserData(uid) {
                     : "";
             }
 
+            if (profileScreen?.style.display === "block") {
+        renderProfile();
+        }
+
             } else {
                 const email = auth?.currentUser?.email || null;
 
