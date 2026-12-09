@@ -2915,11 +2915,12 @@ footer a:hover {
 }
 
 /* =========================================================
-   КНОПКА ВЫХОДА В ПРОФИЛЕ (ОДИН В ОДИН КАК КНОПКА ВХОДА)
+   КНОПКИ В ПРОФИЛЕ (ОДИНАКОВЫЙ РАЗМЕР)
 ========================================================= */
+#profileScreen .profile-content #profileLoginButton,
 #profileScreen .profile-content #profileLogoutButton {
     box-sizing: border-box;
-    display: flex; 
+    display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
@@ -2927,27 +2928,23 @@ footer a:hover {
     min-height: 46px;
     margin-top: 12px;
     padding: 7px 9px;
-    border-radius: 8px; /* Квадратные углы, как у кнопки "Войти" */
+    border-radius: 8px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     line-height: normal;
-    gap: 5px;
-    
-    /* Делаем текст красным */
-    color: #ff9292; 
-    
-    /* Фон и рамка как у обычной кнопки входа */
-    background: rgba(255, 255, 255, .035); 
-    border: 1px solid var(--border); 
-    
     cursor: pointer;
     transition: .2s ease;
 }
 
-/* Легкий красный эффект при наведении */
+/* Стиль кнопки Выйти */
+#profileScreen .profile-content #profileLogoutButton {
+    color: #ff9292;
+    background: rgba(255, 100, 100, 0.05);
+    border: 1px solid rgba(255, 100, 100, 0.2);
+}
+
 #profileScreen .profile-content #profileLogoutButton:hover {
-    background: rgba(255, 100, 100, 0.08);
-    border-color: rgba(255, 100, 100, 0.3);
-    color: #ffb3b3;
+    background: rgba(255, 100, 100, 0.1);
+    border-color: rgba(255, 100, 100, 0.4);
 }
