@@ -315,8 +315,8 @@ if (!auth || !auth.currentUser) {
                 <input type="checkbox" id="privacyConsent" style="margin-top:2px;flex-shrink:0;">
                 <span>
                     Согласен на обработку персональных данных и ознакомлен с
-                    <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;">политикой</a>
-                    и <a href="/consent.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;">согласием</a>.
+                    <a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="auth-document-link">политикой</a>
+                    и <a href="/consent.html" target="_blank" rel="noopener noreferrer" class="auth-document-link">согласием</a>.
                 </span>
             </label>
 

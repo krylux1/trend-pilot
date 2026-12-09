@@ -2953,3 +2953,17 @@ footer a:hover {
     background: rgba(255, 100, 100, 0.1);
     border-color: rgba(255, 100, 100, 0.4);
 }
+
+.auth-document-link {
+    color: #8dbaff;
+    text-decoration: none;
+    text-shadow: 0 0 6px rgba(99, 139, 255, .45);
+    transition: color .2s ease, text-shadow .2s ease;
+}
+
+.auth-document-link:hover {
+    color: #55d9e8;
+    text-shadow:
+        0 0 6px rgba(85, 217, 232, .65),
+        0 0 14px rgba(85, 217, 232, .35);
+}
