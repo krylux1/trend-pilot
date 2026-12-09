@@ -2785,10 +2785,15 @@ footer a:hover {
 .menu-documents-list {
     display: none;
     flex-direction: column;
-    gap: 3px;
-    padding-top: 4px;
+    gap: 8px;
+    padding-top: 8px;
 }
 
 .menu-documents-list.open {
     display: flex;
+}
+
+.menu-documents-list a {
+    padding: 11px 12px 11px 44px;
+    line-height: 1.5;
 }
