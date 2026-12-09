@@ -339,13 +339,19 @@ if (!auth || !auth.currentUser) {
 
             <label id="googleConsentWrap" style="display:flex;align-items:flex-start;gap:8px;
     color:#888;font-size:11px;line-height:1.45;margin-bottom:12px;">
-    <input type="checkbox" id="googlePrivacyConsent" style="margin-top:2px;flex-shrink:0;">
+
+    <input type="checkbox" id="googlePrivacyConsent"
+        style="margin-top:2px;flex-shrink:0;">
+
     <span>
         Согласен на обработку персональных данных и ознакомлен с
-        <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;">политикой</a>
-        и <a href="/consent.html" target="_blank" rel="noopener noreferrer" style="color:#ccc;">согласием</a>.
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer"
+            class="auth-document-link">политикой</a>
+        и
+        <a href="/consent.html" target="_blank" rel="noopener noreferrer"
+            class="auth-document-link">согласием</a>.
     </span>
-        </label>
+</label>
 
             <button type="button" id="googleLogin" class="auth-btn" style="width:100%;">
                 <svg width="18" height="18" viewBox="0 0 48 48"
