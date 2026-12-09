@@ -1190,3 +1190,39 @@ if (profileLoginButton) {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
 }
+
+
+// === LOGOUT ===
+
+const logoutMenuButton = mainMenu?.querySelector('[data-menu-action="logout"]');
+
+if (logoutMenuButton) {
+    logoutMenuButton.addEventListener("click", async () => {
+        const { auth, signOut } = window.FirebaseAPI;
+
+        try {
+            logoutMenuButton.disabled = true;
+
+            await signOut(auth);
+
+            closeSideMenu();
+
+            profileScreen.style.display = "none";
+            savedSection.style.display = "none";
+
+            isPro = false;
+            savedIdeas = [];
+
+            localStorage.removeItem(SAVED_IDEAS_KEY);
+
+            showTypeScreen();
+
+            console.log("Пользователь вышел из аккаунта");
+        } catch (error) {
+            console.error("Ошибка выхода:", error);
+            alert("Не удалось выйти из аккаунта. Попробуй ещё раз.");
+        } finally {
+            logoutMenuButton.disabled = false;
+        }
+    });
+}
