@@ -2956,18 +2956,16 @@ footer a:hover {
 
 a.auth-document-link,
 a.auth-document-link:visited {
-    color: #8dbaff !important;
+    color: #ccc !important;
     text-decoration: none !important;
-    text-shadow:
-    0 0 4px #638bff,
-    0 0 10px #638bff,
-    0 0 22px #638bff,
-    0 0 35px rgba(99, 139, 255, .9) !important;
+    text-shadow: none !important;
+    transition: color .2s ease, text-shadow .2s ease;
 }
 
 a.auth-document-link:hover {
     color: #55d9e8 !important;
     text-shadow:
         0 0 6px rgba(85, 217, 232, .9),
-        0 0 18px rgba(85, 217, 232, .7) !important;
+        0 0 14px rgba(85, 217, 232, .7),
+        0 0 24px rgba(85, 217, 232, .5) !important;
 }
