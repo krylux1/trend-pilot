@@ -1074,3 +1074,68 @@ if (createMenuButton && savedSection) {
         savedSection.style.display = "none";
     });
 }
+
+
+// === PROFILE SCREEN ===
+
+const profileScreen = document.getElementById("profileScreen");
+const profileMenuButton = mainMenu?.querySelector('[data-menu-action="profile"]');
+const profileBackButton = document.getElementById("profileBackButton");
+
+function renderProfile() {
+    const user = window.FirebaseAPI?.auth?.currentUser;
+
+    document.getElementById("profileEmail").textContent =
+        user?.displayName || user?.email || "Не выполнен вход";
+
+    document.getElementById("profilePlan").textContent =
+        user ? (isPro ? "Trend Pilot Pro" : "Бесплатный план") : "Гостевой доступ";
+
+    document.getElementById("profileUntil").textContent =
+        user && isPro
+            ? (document.getElementById("proUntilDate")?.textContent || "Загрузка...")
+            : "—";
+}
+
+if (profileMenuButton && profileScreen) {
+    profileMenuButton.addEventListener("click", () => {
+        closeSideMenu();
+
+        typeScreen.style.display = "none";
+        genreScreen.style.display = "none";
+        mainContent.style.display = "none";
+        savedSection.style.display = "none";
+
+        profileScreen.style.display = "block";
+
+        renderProfile();
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+if (profileBackButton && profileScreen) {
+    profileBackButton.addEventListener("click", () => {
+        profileScreen.style.display = "none";
+
+        if (currentType && currentGenre) {
+            showMainContent();
+        } else if (currentType) {
+            showGenreScreen();
+        } else {
+            showTypeScreen();
+        }
+    });
+}
+
+if (createMenuButton && profileScreen) {
+    createMenuButton.addEventListener("click", () => {
+        profileScreen.style.display = "none";
+    });
+}
+
+if (savedMenuButton && profileScreen) {
+    savedMenuButton.addEventListener("click", () => {
+        profileScreen.style.display = "none";
+    });
+}
