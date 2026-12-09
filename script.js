@@ -768,7 +768,18 @@ function initAuth() {
 }
         }
 
-        renderSavedIdeas();
+                renderSavedIdeas();
+
+        if (user && sessionStorage.getItem("returnToProfile") === "true") {
+            sessionStorage.removeItem("returnToProfile");
+
+            savedSection.style.display = "none";
+            profileScreen.style.display = "block";
+
+            renderProfile();
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
     });
 }
 
@@ -1162,6 +1173,7 @@ const profileLoginButton = document.getElementById("profileLoginButton");
 if (profileLoginButton) {
     profileLoginButton.addEventListener("click", () => {
         profileScreen.style.display = "none";
+        sessionStorage.setItem("returnToProfile", "true");
 
         typeScreen.style.display = "none";
         genreScreen.style.display = "none";
