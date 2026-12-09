@@ -1011,3 +1011,17 @@ if (menuToggle && mainMenu && menuOverlay && menuClose) {
         link.addEventListener("click", closeSideMenu);
     });
 }
+
+// === DOCUMENTS ACCORDION ===
+
+const documentsToggle = document.getElementById("documentsToggle");
+const documentsList = document.getElementById("documentsList");
+
+if (documentsToggle && documentsList) {
+    documentsToggle.addEventListener("click", () => {
+        const isOpen = documentsToggle.getAttribute("aria-expanded") === "true";
+
+        documentsToggle.setAttribute("aria-expanded", String(!isOpen));
+        documentsList.classList.toggle("open", !isOpen);
+    });
+}

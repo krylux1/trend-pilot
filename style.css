@@ -2763,3 +2763,32 @@ footer a:hover {
         display: none !important;
     }
 }
+
+/* === DOCUMENTS ACCORDION === */
+
+.menu-documents-toggle {
+    justify-content: flex-start;
+}
+
+.menu-documents-arrow {
+    width: auto !important;
+    margin-left: auto;
+    color: #8996ae !important;
+    font-size: 18px !important;
+    transition: transform .2s ease;
+}
+
+.menu-documents-toggle[aria-expanded="true"] .menu-documents-arrow {
+    transform: rotate(180deg);
+}
+
+.menu-documents-list {
+    display: none;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 4px;
+}
+
+.menu-documents-list.open {
+    display: flex;
+}

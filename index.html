@@ -109,15 +109,18 @@
         </a>
 
         <div class="menu-documents">
-            <div class="menu-item">
-                <span>▤</span>
-                Документы
-            </div>
+    <button class="menu-item menu-documents-toggle" id="documentsToggle"
+        type="button" aria-expanded="false">
+        <span>▤</span>
+        Документы
+        <span class="menu-documents-arrow">⌄</span>
+    </button>
 
-            <a href="/terms.html">Публичная оферта</a>
-            <a href="/privacy.html">Политика конфиденциальности</a>
-            <a href="/consent.html">Согласие на обработку данных</a>
-        </div>
+    <div class="menu-documents-list" id="documentsList">
+        <a href="/terms.html">Публичная оферта</a>
+        <a href="/privacy.html">Политика конфиденциальности</a>
+        <a href="/consent.html">Согласие на обработку данных</a>
+    </div>
     </div>
 
     <div class="menu-spacer"></div>
