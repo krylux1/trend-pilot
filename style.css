@@ -2550,7 +2550,7 @@ footer a:hover {
 /* === TREND PILOT SIDE MENU === */
 
 .menu-toggle {
-    display: none;
+    display: flex;
     width: 42px;
     height: 42px;
     padding: 10px;
