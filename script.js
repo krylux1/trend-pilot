@@ -1047,3 +1047,30 @@ if (documentsToggle && documentsList) {
     });
 }
 
+// === SAVED IDEAS SCREEN ===
+
+const savedSection = document.querySelector(".saved-section");
+const savedMenuButton = mainMenu?.querySelector('[data-menu-action="saved"]');
+const createMenuButton = mainMenu?.querySelector('[data-menu-action="create"]');
+
+if (savedMenuButton && savedSection) {
+    savedMenuButton.addEventListener("click", () => {
+        closeSideMenu();
+
+        document.getElementById("typeScreen").style.display = "none";
+        document.getElementById("genreScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "none";
+
+        savedSection.style.display = "block";
+
+        renderSavedIdeas();
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+if (createMenuButton && savedSection) {
+    createMenuButton.addEventListener("click", () => {
+        savedSection.style.display = "none";
+    });
+}
