@@ -311,14 +311,20 @@ if (!auth || !auth.currentUser) {
             </div>
 
             <label id="consentWrap" style="display:none;align-items:flex-start;gap:8px;
-                color:#888;font-size:11px;line-height:1.45;margin-bottom:12px;">
-                <input type="checkbox" id="privacyConsent" style="margin-top:2px;flex-shrink:0;">
-                <span>
-                    Согласен на обработку персональных данных и ознакомлен с
-                    <a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="auth-document-link">политикой</a>
-                    и <a href="/consent.html" target="_blank" rel="noopener noreferrer" class="auth-document-link">согласием</a>.
-                </span>
-            </label>
+        color:#888;font-size:11px;line-height:1.45;margin-bottom:12px;">
+
+        <input type="checkbox" id="privacyConsent"
+        style="margin-top:2px;flex-shrink:0;">
+
+        <span>
+        Согласен на обработку персональных данных и ознакомлен с
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer"
+            class="auth-document-link">политикой</a>
+        и
+        <a href="/consent.html" target="_blank" rel="noopener noreferrer"
+            class="auth-document-link">согласием</a>.
+        </span>
+        </label>
 
             <button type="button" id="authSubmit" class="auth-btn"
                 style="width:100%;margin-bottom:14px;">

@@ -2954,16 +2954,20 @@ footer a:hover {
     border-color: rgba(255, 100, 100, 0.4);
 }
 
-.auth-document-link {
-    color: #8dbaff;
-    text-decoration: none;
-    text-shadow: 0 0 6px rgba(99, 139, 255, .45);
-    transition: color .2s ease, text-shadow .2s ease;
+a.auth-document-link,
+a.auth-document-link:visited {
+    color: #8dbaff !important;
+    text-decoration: none !important;
+    text-shadow:
+    0 0 4px #638bff,
+    0 0 10px #638bff,
+    0 0 22px #638bff,
+    0 0 35px rgba(99, 139, 255, .9) !important;
 }
 
-.auth-document-link:hover {
-    color: #55d9e8;
+a.auth-document-link:hover {
+    color: #55d9e8 !important;
     text-shadow:
-        0 0 6px rgba(85, 217, 232, .65),
-        0 0 14px rgba(85, 217, 232, .35);
+        0 0 6px rgba(85, 217, 232, .9),
+        0 0 18px rgba(85, 217, 232, .7) !important;
 }
