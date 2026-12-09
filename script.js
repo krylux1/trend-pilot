@@ -969,3 +969,39 @@ window.addEventListener('load', () => {
     }, 1000); 
 });
 
+
+// === HEADER BURGER MENU ===
+
+const menuToggle = document.getElementById("menuToggle");
+const mainMenu = document.getElementById("mainMenu");
+
+if (menuToggle && mainMenu) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = mainMenu.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Закрыть меню" : "Открыть меню"
+        );
+    });
+
+    mainMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            mainMenu.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Открыть меню");
+        });
+    });
+
+    document.addEventListener("click", event => {
+        if (
+            !menuToggle.contains(event.target) &&
+            !mainMenu.contains(event.target)
+        ) {
+            mainMenu.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Открыть меню");
+        }
+    });
+}
