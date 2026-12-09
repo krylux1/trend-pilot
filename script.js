@@ -1015,6 +1015,17 @@ if (menuToggle && mainMenu && menuOverlay && menuClose) {
     });
 }
 
+// === MENU ACTION: CREATE IDEA ===
+
+const createIdeaMenuButton = mainMenu?.querySelector('[data-menu-action="create"]');
+
+if (createIdeaMenuButton) {
+    createIdeaMenuButton.addEventListener("click", () => {
+        closeSideMenu();
+        showTypeScreen();
+    });
+}
+
 // === DOCUMENTS ACCORDION ===
 
 const documentsToggle = document.getElementById("documentsToggle");
@@ -1028,3 +1039,4 @@ if (documentsToggle && documentsList) {
         documentsList.classList.toggle("open", !isOpen);
     });
 }
+
