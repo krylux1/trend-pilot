@@ -1142,6 +1142,17 @@ if (settingsBackButton && settingsScreen) {
 const deleteAccountButton = document.getElementById("deleteAccountButton");
 
 if (deleteAccountButton) {
+    deleteAccountButton.style.display = "none";
+
+    window.FirebaseAPI.onAuthStateChanged(
+        window.FirebaseAPI.auth,
+        (user) => {
+            deleteAccountButton.style.display = user ? "" : "none";
+        }
+    );
+}
+
+if (deleteAccountButton) {
     deleteAccountButton.addEventListener("click", async () => {
         const confirmed = confirm(
             "Ты действительно хочешь удалить аккаунт Trend Pilot? Это действие необратимо."
