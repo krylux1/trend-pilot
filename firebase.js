@@ -9,7 +9,8 @@ import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     sendEmailVerification,
-    sendPasswordResetEmail
+    sendPasswordResetEmail,
+    reauthenticateWithPopup
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
@@ -37,6 +38,7 @@ window.FirebaseAPI = {
     onSnapshot,
     GoogleAuthProvider,
     signInWithPopup,
+    reauthenticateWithPopup,
     signOut,
     onAuthStateChanged,
     createUserWithEmailAndPassword,

@@ -1100,6 +1100,112 @@ if (createMenuButton && savedSection) {
     });
 }
 
+// === SETTINGS SCREEN ===
+
+const settingsScreen = document.getElementById("settingsScreen");
+const settingsMenuButton = mainMenu?.querySelector('[data-menu-action="settings"]');
+const settingsBackButton = document.getElementById("settingsBackButton");
+
+if (settingsMenuButton && settingsScreen) {
+    settingsMenuButton.addEventListener("click", () => {
+        closeSideMenu();
+
+        typeScreen.style.display = "none";
+        genreScreen.style.display = "none";
+        mainContent.style.display = "none";
+        savedSection.style.display = "none";
+        profileScreen.style.display = "none";
+
+        settingsScreen.style.display = "block";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+
+if (settingsBackButton && settingsScreen) {
+    settingsBackButton.addEventListener("click", () => {
+        settingsScreen.style.display = "none";
+
+        if (currentType && currentGenre) {
+            showMainContent();
+        } else if (currentType) {
+            showGenreScreen();
+        } else {
+            showTypeScreen();
+        }
+    });
+}
+
+// === DELETE ACCOUNT ===
+
+const deleteAccountButton = document.getElementById("deleteAccountButton");
+
+if (deleteAccountButton) {
+    deleteAccountButton.addEventListener("click", async () => {
+        const confirmed = confirm(
+            "Ты действительно хочешь удалить аккаунт Trend Pilot? Это действие необратимо."
+        );
+
+        if (!confirmed) return;
+
+        const user = window.FirebaseAPI?.auth?.currentUser;
+
+        if (!user) {
+            alert("Сначала войди в аккаунт.");
+            return;
+        }
+
+        deleteAccountButton.disabled = true;
+        deleteAccountButton.textContent = "Удаление...";
+
+        try {
+            const provider = new window.FirebaseAPI.GoogleAuthProvider();
+
+            await window.FirebaseAPI.reauthenticateWithPopup(user, provider);
+
+            const token = await user.getIdToken(true);
+
+            const response = await fetch(`${API_URL}/account/delete`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                if (data.error === "recent_login_required") {
+                    throw new Error("Необходимо повторно подтвердить вход через Google.");
+                }
+
+                throw new Error(data.error || "Не удалось удалить аккаунт.");
+            }
+
+            localStorage.removeItem("trendPilotSavedIdeas");
+
+            await window.FirebaseAPI.signOut(window.FirebaseAPI.auth);
+
+            alert("Аккаунт Trend Pilot успешно удалён.");
+
+            window.location.reload();
+
+        } catch (error) {
+            console.error("Account deletion error:", error);
+
+            alert(
+                error.code === "auth/popup-closed-by-user"
+                    ? "Подтверждение входа отменено."
+                    : error.message || "Ошибка удаления аккаунта."
+            );
+
+            deleteAccountButton.disabled = false;
+            deleteAccountButton.textContent = "Удалить аккаунт";
+        }
+    });
+}
+
 
 // === PROFILE SCREEN ===
 
@@ -1136,6 +1242,7 @@ function renderProfile() {
 if (profileMenuButton && profileScreen) {
     profileMenuButton.addEventListener("click", () => {
         closeSideMenu();
+        settingsScreen.style.display = "none";
 
         typeScreen.style.display = "none";
         genreScreen.style.display = "none";
@@ -1167,12 +1274,14 @@ if (profileBackButton && profileScreen) {
 if (createMenuButton && profileScreen) {
     createMenuButton.addEventListener("click", () => {
         profileScreen.style.display = "none";
+        settingsScreen.style.display = "none";
     });
 }
 
 if (savedMenuButton && profileScreen) {
     savedMenuButton.addEventListener("click", () => {
         profileScreen.style.display = "none";
+        settingsScreen.style.display = "none";
     });
 }
 
