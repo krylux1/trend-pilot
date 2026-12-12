@@ -1,6 +1,3 @@
-// === МАССИВ ИДЕЙ ===
-// Формат: { text, type, why, how, hook }
-// TODO: расширить до 200 (по 50 на тип)
 
 const API_URL = "https://trendpilot-api.unityfoster791.workers.dev";
 
@@ -737,7 +734,17 @@ function initAuth() {
 
     const { auth, onAuthStateChanged } = window.FirebaseAPI;
 
-    onAuthStateChanged(auth, (user) => {
+               onAuthStateChanged(auth, (user) => {
+        const accountManagementGroup = document.getElementById("accountManagementGroup");
+
+        if (accountManagementGroup) {
+            if (user) {
+                accountManagementGroup.style.display = "block";
+            } else {
+                accountManagementGroup.style.display = "none";
+            }
+        }
+
         if (unsubscribeUserData) {
             unsubscribeUserData();
             unsubscribeUserData = null;
@@ -1141,16 +1148,14 @@ if (settingsBackButton && settingsScreen) {
 
 const deleteAccountButton = document.getElementById("deleteAccountButton");
 
-if (deleteAccountButton) {
-    deleteAccountButton.style.display = "none";
+const deleteAccountCard = document.getElementById("deleteAccountCard");
 
-    window.FirebaseAPI.onAuthStateChanged(
-        window.FirebaseAPI.auth,
-        (user) => {
-            deleteAccountButton.style.display = user ? "" : "none";
-        }
-    );
+if (deleteAccountCard) {
+    deleteAccountCard.classList.add("hidden");
 }
+
+console.log("Карточка удаления:", deleteAccountCard);
+console.log("Отображение:", deleteAccountCard?.style.display);
 
 if (deleteAccountButton) {
     deleteAccountButton.addEventListener("click", async () => {

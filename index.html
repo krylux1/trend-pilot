@@ -246,7 +246,6 @@
 
 
         <!-- CURRENT SETTINGS -->
-        <!-- CURRENT SETTINGS -->
 <div class="settings-bar">
 
     <div class="setting-item">
@@ -465,44 +464,85 @@
 
     </section>
 
-    <!-- SETTINGS SCREEN -->
-<section id="settingsScreen" class="saved-section" style="display:none;">
+<!-- SETTINGS SCREEN -->
+<section id="settingsScreen" class="saved-section settings-screen" style="display:none;">
 
     <button id="settingsBackButton" class="settings-btn" type="button">
         ← Вернуться
     </button>
 
-    <div class="section-heading">
+    <div class="section-heading settings-heading">
         <div>
             <span class="workspace-label">PREFERENCES</span>
             <h2>Настройки</h2>
+            <p class="settings-description">
+                Управление аккаунтом и личными данными.
+            </p>
         </div>
     </div>
 
-    <div class="profile-content">
+    <div class="settings-groups">
 
-        <div class="profile-item">
-            <span class="setting-label">Управление данными</span>
-            <span class="setting-value">Очистить список сохранённых идей</span>
-            <button id="clearSavedIdeasButton" class="settings-btn" type="button">
-                Очистить сохранённые идеи
-            </button>
+        <!-- DATA MANAGEMENT -->
+        <div class="settings-group">
+            <div class="settings-group-heading">
+                <span class="settings-group-icon">▤</span>
+                <div>
+                    <h3>Данные и история</h3>
+                    <p>Управление сохранённым контентом.</p>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="settings-card-info">
+                    <h4>Сохранённые идеи</h4>
+                    <p>
+                        Управляйте идеями, которые вы сохранили
+                        во время работы с Trend Pilot.
+                    </p>
+                </div>
+
+                <button id="clearSavedIdeasButton" class="settings-btn" type="button">
+                    Очистить сохранённые идеи
+                </button>
+            </div>
         </div>
-        <div class="profile-item">
-    <span class="setting-label">Удаление аккаунта</span>
-    <span class="setting-value">
-        Удаление аккаунта и связанных с ним пользовательских данных. Это действие необратимо.
-    </span>
-    <button
-        id="deleteAccountButton"
-        class="settings-btn"
-        type="button"
-    >
-        Удалить аккаунт
-    </button>
-</div>
+
+        <!-- ACCOUNT MANAGEMENT -->
+                <!-- ACCOUNT MANAGEMENT -->
+        <div class="settings-group" id="accountManagementGroup" style="display: none;">
+            <div class="settings-group-heading">
+                <span class="settings-group-icon">◉</span>
+                <div>
+                    <h3>Аккаунт</h3>
+                    <p>Управление вашей учётной записью.</p>
+                </div>
+            </div>
+            ...
+
+            <div id="deleteAccountCard" class="settings-card settings-card--danger hidden">
+                <div class="settings-card-info">
+                    <h4>Удаление аккаунта</h4>
+                    <p>
+                        Аккаунт и связанные с ним пользовательские данные
+                        будут удалены без возможности восстановления.
+                    </p>
+                </div>
+
+                <button
+                    id="deleteAccountButton"
+                    class="settings-btn settings-btn--danger"
+                    type="button"
+                >
+                    Удалить аккаунт
+                </button>
+            </div>
+        </div>
+
     </div>
+
 </section>
+
 
     <!-- FOOTER -->
     

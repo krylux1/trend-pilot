@@ -2969,3 +2969,249 @@ a.auth-document-link:hover {
         0 0 14px rgba(160, 100, 255, .7),
         0 0 24px rgba(160, 100, 255, .45) !important;
 }
+
+
+/* =========================================
+   TREND PILOT — PREMIUM SETTINGS PAGE
+========================================= */
+
+#settingsScreen {
+    width: min(680px, calc(100% - 32px));
+    margin: 64px auto 100px;
+    padding-top: 0;
+    border-top: none;
+}
+
+#settingsScreen #settingsBackButton {
+    margin-bottom: 35px;
+}
+
+#settingsScreen .settings-heading {
+    margin-bottom: 32px;
+}
+
+#settingsScreen .settings-heading h2 {
+    margin-top: 10px;
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+.settings-description {
+    margin: 10px 0 0;
+    color: #8998b5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.settings-groups {
+    display: grid;
+    gap: 30px;
+}
+
+.settings-group {
+    display: grid;
+    gap: 15px;
+}
+
+.settings-group-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.settings-group-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(112, 153, 255, .2);
+    border-radius: 12px;
+    color: #8eb6ff;
+    background: rgba(99, 139, 255, .1);
+    font-size: 19px;
+}
+
+.settings-group-heading h3 {
+    margin: 0 0 5px;
+    color: #eef3ff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.settings-group-heading p {
+    margin: 0;
+    color: #8492ad;
+    font-size: 12px;
+}
+
+.settings-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 23px;
+    border: 1px solid rgba(133, 158, 220, .14);
+    border-radius: 17px;
+    background:
+        linear-gradient(145deg, rgba(24, 34, 56, .8), rgba(13, 19, 33, .9));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.settings-card:hover {
+    border-color: rgba(112, 153, 255, .27);
+}
+
+.settings-card-info {
+    min-width: 0;
+}
+
+.settings-card-info h4 {
+    margin: 0 0 8px;
+    color: #edf2ff;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.settings-card-info p {
+    max-width: 370px;
+    margin: 0;
+    color: #929fba;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#settingsScreen .settings-card .settings-btn {
+    min-height: 38px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.settings-card--danger {
+    border-color: rgba(255, 112, 112, .16);
+    background:
+        linear-gradient(145deg, rgba(49, 25, 34, .48), rgba(19, 17, 29, .92));
+}
+
+.settings-card--danger:hover {
+    border-color: rgba(255, 112, 112, .3);
+}
+
+#settingsScreen .settings-btn--danger {
+    color: #ff9999;
+    border-color: rgba(255, 112, 112, .25);
+    background: rgba(255, 95, 95, .07);
+}
+
+#settingsScreen .settings-btn--danger:hover {
+    color: #fff;
+    border-color: rgba(255, 112, 112, .55);
+    background: rgba(255, 95, 95, .17);
+}
+
+@media (max-width: 600px) {
+    #settingsScreen {
+        margin-top: 35px;
+        margin-bottom: 65px;
+    }
+
+    #settingsScreen .settings-heading h2 {
+        font-size: 26px;
+    }
+
+    .settings-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+        padding: 19px;
+    }
+
+    #settingsScreen .settings-card .settings-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 43px;
+    }
+}
+
+/* =========================================================
+   СУПЕР-ЖЕСТКИЙ ФИКС ДЛЯ ПЛАШЕК В НАСТРОЙКАХ
+========================================================= */
+
+/* 1. Заставляем обе плашки быть абсолютно одинаковыми */
+#settingsScreen .settings-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+}
+
+/* Текст занимает всё свободное место, прижимая кнопку вправо */
+#settingsScreen .settings-card-info {
+    flex: 1 !important; 
+}
+
+/* 2. Делаем кнопки абсолютными близнецами по размеру */
+#settingsScreen #clearSavedIdeasButton,
+#settingsScreen #deleteAccountButton {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 42px !important;
+    padding: 0 16px !important;
+    border-radius: 10px !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    transition: 0.2s ease !important;
+    margin: 0 !important;
+}
+
+/* 3. Стиль для "Очистить идеи" */
+#settingsScreen #clearSavedIdeasButton {
+    color: #b6c1d9 !important;
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid rgba(148, 174, 255, 0.13) !important;
+}
+#settingsScreen #clearSavedIdeasButton:hover {
+    color: white !important;
+    background: rgba(91, 135, 255, 0.1) !important;
+}
+
+/* 4. Стиль для "Удалить аккаунт" (красный, но размер тот же) */
+#settingsScreen #deleteAccountButton {
+    color: #ff9292 !important;
+    background: rgba(255, 100, 100, 0.08) !important;
+    border: 1px solid rgba(255, 100, 100, 0.2) !important;
+}
+#settingsScreen #deleteAccountButton:hover {
+    color: white !important;
+    background: rgba(255, 100, 100, 0.2) !important;
+    border-color: rgba(255, 100, 100, 0.5) !important;
+}
+
+/* 5. Для мобилок: кнопки друг под другом на всю ширину */
+@media (max-width: 600px) {
+    #settingsScreen .settings-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    #settingsScreen #clearSavedIdeasButton,
+    #settingsScreen #deleteAccountButton {
+        width: 100% !important;
+        margin-top: 10px !important;
+    }
+}
+
+/* Универсальный класс для полного скрытия */
+.hidden {
+    display: none !important;
+}
