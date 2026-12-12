@@ -1051,6 +1051,28 @@ if (menuToggle && mainMenu && menuOverlay && menuClose) {
 
 const createIdeaMenuButton = mainMenu?.querySelector('[data-menu-action="create"]');
 
+// === MENU ACTION: TREND PILOT PRO ===
+
+const proMenuButton = mainMenu?.querySelector('[data-menu-action="pro"]');
+
+if (proMenuButton) {
+    proMenuButton.addEventListener("click", () => {
+        closeSideMenu();
+
+        const targetSection = document.getElementById(
+            isPro ? "proActiveSection" : "proSection"
+        );
+
+        if (targetSection) {
+            targetSection.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+    });
+}
+
+
 if (createIdeaMenuButton) {
     createIdeaMenuButton.addEventListener("click", () => {
         closeSideMenu();
