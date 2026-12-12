@@ -3234,3 +3234,108 @@ a.auth-document-link:hover {
     gap: 13px !important;
     margin-bottom: 16px !important; /* Отступ между заголовком и карточкой */
 }
+
+/* === PRO AUTH MODAL === */
+
+.pro-auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 7, 16, 0.78);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.pro-auth-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pro-auth-modal__content {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    padding: 30px 24px 24px;
+    border: 1px solid rgba(99, 139, 255, 0.2);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #111a2c, #0b101d);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .45);
+    text-align: center;
+    transform: translateY(12px);
+    transition: transform .25s ease;
+}
+
+.pro-auth-modal.active .pro-auth-modal__content {
+    transform: translateY(0);
+}
+
+.pro-auth-modal__close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    border: none;
+    background: none;
+    color: #78849b;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.pro-auth-modal__icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    background: rgba(99, 139, 255, .13);
+    color: #75a5ff;
+    font-size: 25px;
+}
+
+.pro-auth-modal__title {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 650;
+}
+
+.pro-auth-modal__text {
+    margin: 0 0 24px;
+    color: #929db2;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pro-auth-modal__button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(100deg, #6485ff, #55b9ed);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.pro-auth-modal__button:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+.pro-auth-modal__cancel {
+    margin-top: 17px;
+    border: none;
+    background: none;
+    color: #8994a8;
+    font-size: 13px;
+    cursor: pointer;
+}

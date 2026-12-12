@@ -26,6 +26,10 @@ const mainContent = document.getElementById("mainContent");
 const typeButtons = document.querySelectorAll(".type-btn");
 const genreScreen = document.getElementById("genreScreen");
 const genreButtons = document.querySelectorAll(".genre-btn");
+const savedSection = document.querySelector(".saved-section");
+const settingsScreen = document.getElementById("settingsScreen");
+const profileScreen = document.getElementById("profileScreen");
+
 
 const SAVED_IDEAS_KEY = "trendPilotSavedIdeas";
 const COUNT_KEY = "trendPilotCount";
@@ -776,6 +780,26 @@ function initAuth() {
 
                 renderSavedIdeas();
 
+            // Возврат к предложению Pro после авторизации
+    if (user && sessionStorage.getItem("returnToPro") === "true") {
+        sessionStorage.removeItem("returnToPro");
+
+        if (typeScreen) typeScreen.style.display = "none";
+        if (genreScreen) genreScreen.style.display = "none";
+        if (savedSection) savedSection.style.display = "none";
+        if (profileScreen) profileScreen.style.display = "none";
+        if (settingsScreen) settingsScreen.style.display = "none";
+        if (mainContent) mainContent.style.display = "block";
+
+        requestAnimationFrame(() => {
+            document.getElementById("proSection")?.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+    }
+
+
         if (user && sessionStorage.getItem("returnToProfile") === "true") {
             sessionStorage.removeItem("returnToProfile");
 
@@ -914,6 +938,54 @@ function renderState(icon, title, subtitle, ctaText, ctaAction) {
     }
 }
 
+// === PRO AUTH MODAL ===
+
+const proAuthModal = document.getElementById("proAuthModal");
+const proAuthModalLogin = document.getElementById("proAuthModalLogin");
+const proAuthModalClose = document.getElementById("proAuthModalClose");
+const proAuthModalCancel = document.getElementById("proAuthModalCancel");
+
+function openProAuthModal() {
+    proAuthModal?.classList.add("active");
+}
+
+function closeProAuthModal() {
+    proAuthModal?.classList.remove("active");
+}
+
+proAuthModalLogin?.addEventListener("click", () => {
+    closeProAuthModal();
+
+    sessionStorage.setItem("returnToPro", "true");
+
+    if (typeScreen) typeScreen.style.display = "none";
+    if (genreScreen) genreScreen.style.display = "none";
+    if (mainContent) mainContent.style.display = "none";
+    if (profileScreen) profileScreen.style.display = "none";
+    if (settingsScreen) settingsScreen.style.display = "none";
+
+    if (savedSection) {
+        savedSection.style.display = "block";
+    }
+
+    renderSavedIdeas();
+});
+
+proAuthModalClose?.addEventListener("click", closeProAuthModal);
+proAuthModalCancel?.addEventListener("click", closeProAuthModal);
+
+proAuthModal?.addEventListener("click", (event) => {
+    if (event.target === proAuthModal) {
+        closeProAuthModal();
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeProAuthModal();
+    }
+});
+
     // === Оплата (ЮKassa) ===
 // === Оплата (ЮKassa) ===
 
@@ -925,9 +997,9 @@ if (payBtn) {
         const user = auth?.currentUser;
 
         if (!user) {
-            alert("Войди через Google, чтобы оплатить");
-            return;
-        }
+    openProAuthModal();
+    return;
+    }
 
         payBtn.disabled = true;
         payBtn.textContent = "Создаем платеж...";
@@ -1059,16 +1131,27 @@ if (proMenuButton) {
     proMenuButton.addEventListener("click", () => {
         closeSideMenu();
 
+        // Скрываем остальные экраны
+        if (typeScreen) typeScreen.style.display = "none";
+        if (genreScreen) genreScreen.style.display = "none";
+        if (savedSection) savedSection.style.display = "none";
+        if (profileScreen) profileScreen.style.display = "none";
+        if (settingsScreen) settingsScreen.style.display = "none";
+
+        // Показываем основную страницу с Pro-плашкой
+        if (mainContent) mainContent.style.display = "block";
+
+        // Выбираем нужный блок в зависимости от подписки
         const targetSection = document.getElementById(
             isPro ? "proActiveSection" : "proSection"
         );
 
-        if (targetSection) {
-            targetSection.scrollIntoView({
+        requestAnimationFrame(() => {
+            targetSection?.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
             });
-        }
+        });
     });
 }
 
@@ -1103,7 +1186,6 @@ if (documentsToggle && documentsList) {
 
 // === SAVED IDEAS SCREEN ===
 
-const savedSection = document.querySelector(".saved-section");
 const savedMenuButton = mainMenu?.querySelector('[data-menu-action="saved"]');
 const createMenuButton = mainMenu?.querySelector('[data-menu-action="create"]');
 
@@ -1131,7 +1213,6 @@ if (createMenuButton && savedSection) {
 
 // === SETTINGS SCREEN ===
 
-const settingsScreen = document.getElementById("settingsScreen");
 const settingsMenuButton = mainMenu?.querySelector('[data-menu-action="settings"]');
 const settingsBackButton = document.getElementById("settingsBackButton");
 
@@ -1247,7 +1328,6 @@ if (deleteAccountButton) {
 
 // === PROFILE SCREEN ===
 
-const profileScreen = document.getElementById("profileScreen");
 const profileMenuButton = mainMenu?.querySelector('[data-menu-action="profile"]');
 const profileBackButton = document.getElementById("profileBackButton");
 
